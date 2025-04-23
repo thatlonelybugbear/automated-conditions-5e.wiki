@@ -8,7 +8,7 @@ Automated Conditions 5e (AC5e) processes Active Effects with relevant module fla
 
 ### `flags.automated-conditions-5e.ACTIONTYPE.MODE`
 
-Affects **rolls made by the actor** who has this flag.
+Affects **rolls made by the actor** who has an Active effect with this flag.
 
 ---
 
