@@ -63,11 +63,17 @@ Replace `MODE` with one of the following:
 
 - `advantage` — Grants advantage  
 - `disadvantage` — Imposes disadvantage  
-- `bonus` — Adds a numeric or calculated bonus  
 - `critical` — Forces a critical success  
 - `fumble` — Forces a critical failure  
 - `success` — Treats the roll as a success  
 - `fail` — Treats the roll as a failure  
+- `bonus` — Adds a numeric or calculated bonus  
+  - When using `MODE = bonus`, include: `bonus=XXX;` where XXX is:
+    - A fixed number (e.g., bonus=2;)
+    - A formula, referencing actors via:
+      - `@` or `rollingActor` — e.g., `@abilities.cha.mod` or `rollingActor.cha.mod`
+      - `#` or `targetActor` — e.g., `##attributes.spell.dc` or `targetActor.concentration.effects.size`
+      - `auraActor` — e.g., `auraActor.attributes.ac.value` for any aura related ones.
 
 ---
 
@@ -78,22 +84,3 @@ Conditions are **semicolon-separated** expressions evaluated against a sandbox.
 > ✅ If **any condition is true**, the roll is affected.
 
 ---
-
-## ➕ Bonus-Specific Keywords
-
-When using `MODE = bonus`, include: 
-```text
-bonus=XXX;
-```
-
-Where XXX is:
-
-- A fixed number (e.g., bonus=2;)
-
-- A formula, referencing actors via:
-
-  - `@` or `rollingActor` — e.g., `@abilities.cha.mod` or `rollingActor.cha.mod`
-
-  - `#` or `targetActor` — e.g., `##attributes.spell.dc` or `targetActor.concentration.effects.size`
-
-  - `auraActor` — e.g., `auraActor.attributes.ac.value` for any aura related ones.
