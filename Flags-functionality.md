@@ -146,18 +146,21 @@ rollingActor.creatureType.includes('elemental') || targetActor.creatureType.incl
 
 In addition to actor data, some useful values are also available:
 
-| Key                 | Description |
-|---------------------|-------------|
-| `distance`          | Distance between rolling and target token (if any) |
-| `isConcentration`   | `true` if this is a concentration check |
-| `isInitiative`      | `true` if this is an initiative roll |
-| `isDeathSave`       | `true` if this is a death saving throw |
-| `isTurn`            | `true` if it's currently the rolling actor's turn |
-| `isTargetTurn`      | `true` if it's the target's turn |
-| `canSee`            | `true` if the rolling actor can see the target |
-| `isSeen`            | `true` if the target can see the rolling actor |
-| `spellLevel`        | spell level if relevant
-| `worldTime`         | Current world time in seconds |
+| Key                    | Description |
+|------------------------|-------------|
+| `distance`             | Distance between rolling and target token (if any) |
+| `isConcentration`      | `true` if this is a concentration check |
+| `isInitiative`         | `true` if this is an initiative roll |
+| `isDeathSave`          | `true` if this is a death saving throw |
+| `isTurn`               | `true` if it's currently the rolling actor's turn |
+| `isTargetTurn`         | `true` if it's the target's turn |
+| `canSee`               | `true` if the rolling actor can see the target |
+| `isSeen`               | `true` if the target can see the rolling actor |
+| `spellLevel`           | spell level if relevant
+| `worldTime`            | Current world time in seconds |
+| `tokenId`              | Rolling actor's active token ID |
+| `targetId`             | Targeted token's ID if any |
+| `effectOriginTokenId ` | ID of the effect's origin active token |
 
 ### 🔧 Activity and Item Data
 
@@ -177,7 +180,7 @@ If the roll involves a specific action or item, you'll also have access to:
 
 All these are accessible directly as paths. For example:
 ```text
-'mgc' && 'fin'
+('mgc' && 'fin') || ('Claw' && 'poison')   // true if either an the roll involves a magical finesse weapon, or one named Claw and dealing poison damage
 ```
 
 ### 🔥 Damage Types
