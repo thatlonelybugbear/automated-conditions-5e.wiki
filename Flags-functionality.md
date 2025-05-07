@@ -202,7 +202,7 @@ mwak && fire // true for fire-dealing melee weapon attacks
 
 The sandbox also exposes some config constants:
 ```js
-sandbox.CONFIG = {
+CONFIG = {
   abilities, skills, tools, damageTypes, spellSchools,
   attackModes, actionTypes, itemProperties, etc.
 }
