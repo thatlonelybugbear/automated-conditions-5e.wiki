@@ -77,10 +77,141 @@ Replace `MODE` with one of the following:
 
 ---
 
+
 ### Step 3: Add Conditions in the Effect's `value` Field
 
-Conditions are **semicolon-separated** expressions evaluated against a sandbox.
+Conditions are **semicolon-separated** expressions evaluated using a dynamic "sandbox" of data relevant to the current roll.
 
-> ✅ If **any condition is true**, the roll is affected.
+> ✅ If **any one condition is true**, the roll is affected.
+
+#### What Is the Evaluation Sandbox?
+
+The sandbox contains detailed data about the actor performing the roll, potential targets, and other contextual information. This data can be referenced in condition expressions like so:
+
+```js
+rollingActor.abilities.cha.mod >= 4 &&  TargetActor.attributes.hp.value < 10 && (fire || cold); targetActor.statuses.incapacitated;
+```
+
+#### Actor Roles in the Sandbox
+
+Depending on the type of roll, actors are categorized like this:
+
+- **`rollingActor`** – the actor performing the roll.
+- **`targetActor`** – the opposing actor (if any). For example:
+  - During an **attack**, this is the target of the attack.
+  - During a **saving throw**, this is the actor whose item or effect triggered the save.
+- **`auraActor`** – only present if the roll is affected by an aura. Represents the aura's source.
 
 ---
+#### What Data Can I Use?
+
+Each `<actorType>` (e.g. `rollingActor`, `targetActor`) includes the following:
+
+#### ✅ `system` Data (Actor's abilities, attributes, etc.)
+This mirrors the Foundry system data structure. Example fields:
+```js
+rollingActor.abilities.cha.mod       // Charisma modifier
+rollingActor.attributes.hp.value     // Current HP
+```
+
+#### ✅ `token` Data (from the active scene token)
+Includes token-specific information:
+```js
+rollingActor.token.name
+rollingActor.tokenSize            // token.width x token.height
+rollingActor.tokenElevation       // token.document.elevation
+rollingActor.tokenSenses          // List of token's detection modes
+rollingActor.tokenUuid            // Unique token UUID
+```
+
+#### ✅ `effects` and equipment
+```js
+rollingActor.effects              // List of active effects
+rollingActor.equippedItems       // Array of equipped item names
+```
+
+#### ✅ `statuses`
+Includes token statuses like `prone`, `bloodied`, etc.
+```js
+rollingActor.statuses.prone  // true if the rolling actor is prone
+```
+
+#### ✅ Creature Type
+An Array of data, derived from race or custom type:
+```js
+rollingActor.creatureType.includes('elemental') || targetActor.creatureType.includes('green')
+```
+
+### Global or Roll-Specific Context
+
+In addition to actor data, some useful values are also available:
+
+| Key                 | Description |
+|---------------------|-------------|
+| `distance`          | Distance between rolling and target token (if any) |
+| `isConcentration`   | `true` if this is a concentration check |
+| `isInitiative`      | `true` if this is an initiative roll |
+| `isDeathSave`       | `true` if this is a death saving throw |
+| `isTurn`            | `true` if it's currently the rolling actor's turn |
+| `isTargetTurn`      | `true` if it's the target's turn |
+| `canSee`            | `true` if the rolling actor can see the target |
+| `isSeen`            | `true` if the target can see the rolling actor |
+| `spellLevel`        | spell level if relevant
+| `worldTime`         | Current world time in seconds |
+
+### 🔧 Activity and Item Data
+
+If the roll involves a specific action or item, you'll also have access to:
+
+### `activity`
+- `activity.name`
+- `activity.activation.type` — e.g., `action`, `bonus`, `reaction`
+- `activity.actionType` — e.g., `mwak`, `rsak`, `save`
+- `activity.type` — item type (e.g., `spell`, `feat`)
+- `activity.damageTypes` — array of damage types involved
+
+### `item`
+- `item.name`, `item.type`, `item.school` (for spells)
+- `item.identifier`
+- `item.properties`
+
+All these are accessible directly as paths. For example:
+```text
+'mgc' && 'fin'
+```
+
+### 🔥 Damage Types
+If the activity deals specific damage types, each one is added to the sandbox:
+```text
+cold || fire  // true if the damage type is either cold or fire
+```
+
+### ⚔️ Action Types
+If the activity has an action type (e.g., `mwak`, `rsak`, `save`, etc.), that is also flagged:
+```text
+mwak // true for Melee Weapon Attack
+```
+These work in combination with other flags:
+```text
+mwak && fire // true for fire-dealing melee weapon attacks
+```
+
+---
+
+## 📚 Config and Utilities
+
+The sandbox also exposes some config constants:
+```js
+sandbox.CONFIG = {
+  abilities, skills, tools, damageTypes, spellSchools,
+  attackModes, actionTypes, itemProperties, etc.
+}
+```
+And helpers like:
+```js
+ac5e.checkDistance(), ac5e.checkVisibility(), ac5e.checkCreatureType(), ac5e.checkArmor()
+```
+
+---
+
+This sandbox gives you powerful control over **when** a specific AC5e module flags should apply, letting you create smart, level-aware, context-sensitive automation with minimal code.
