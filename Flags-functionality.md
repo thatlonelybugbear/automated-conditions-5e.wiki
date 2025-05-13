@@ -1,6 +1,6 @@
 # 🎯 Automated Conditions 5e: Roll Flags Guide
 
-Automated Conditions 5e (AC5e) processes Active Effects with relevant module flags. If the effect's condition evaluates to `true`, it alters the relevant roll accordingly.
+AC5e processes Active Effects with relevant module flags. If the effect's condition evaluates to `true`, it alters the relevant roll accordingly.
 
 ---
 
