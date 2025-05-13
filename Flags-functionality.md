@@ -97,9 +97,10 @@ rollingActor.abilities.cha.mod >= 4 &&  targetActor.attributes.hp.value < 10 && 
 Depending on the type of roll, actors are categorized like this:
 
 - **`rollingActor`** – the actor performing the roll.
-- **`targetActor`** – the opposing actor (if any). For example:
+- **`opponentActor`** – the opposing actor (if any). For example:
   - During an **attack**, this is the target of the attack.
   - During a **saving throw**, this is the actor whose item or effect triggered the save.
+    - `targetActor` will be deprecated from AC5e v13.502.2
 - **`auraActor`** – only present if the roll is affected by an aura. Represents the aura's source.
 
 ---
