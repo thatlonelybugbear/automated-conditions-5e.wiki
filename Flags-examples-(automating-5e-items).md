@@ -1,5 +1,6 @@
 ## Rider statuses functionality
 ### Advantage on Strength or Dexterity saves against being knocked prone
+If an activity would trigger a save against applying an effect to add prone status, you can affect the relevant roll by using
 ```
 key: flags.automated-conditions-5e.save.advantage
 mode: Override
