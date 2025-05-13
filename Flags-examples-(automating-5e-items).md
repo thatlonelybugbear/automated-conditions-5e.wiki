@@ -1,4 +1,5 @@
-## Advantage on Strength or Dexterity saves against being knocked prone
+## Rider statuses functionality
+### Advantage on Strength or Dexterity saves against being knocked prone
 ```
 key: flags.automated-conditions-5e.save.advantage
 mode: Override
