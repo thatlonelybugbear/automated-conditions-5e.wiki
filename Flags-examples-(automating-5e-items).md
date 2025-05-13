@@ -20,7 +20,7 @@ value: radius=10;allies;singleAura;includeSelf;auraActor.abilities.cha.mod
 
 ## Grant bonus functionality
 ### Mark a creature
-If an item applies an Active Effect on a target, then you can get a bonus to your damage when you attack by using
+If an item/activity applies an Active Effect on a target, then the source actor can get a bonus to damage rolls against their mark via
 ```
 key: flags.automated-conditions-5e.grants.damage.bonus
 mode: Override
