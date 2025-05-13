@@ -6,7 +6,10 @@ mode: Override
 value: riderStatuses.prone && (dex || str)
 ```
 
-## Aura of Protection
+***
+
+## Auras functionality
+### Aura of Protection
 ```
 key: flags.automated-conditions-5e.aura.save.bonus
 mode: Override
