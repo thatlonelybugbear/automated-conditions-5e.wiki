@@ -26,4 +26,5 @@ key: flags.automated-conditions-5e.grants.damage.bonus
 mode: Override
 value: bonus=1d6; effectOriginTokenId === tokenId && (mwak || rwak)
 ```
-This will add an extra 1d6 of the base weapon damage type, when the attacker is the source of the mark, and attacks with a melee or weapon ranged attack
+This will add an extra 1d6 of the base weapon damage type, when the attacker is the source of the mark, and attacks with a melee or weapon ranged attack.
+Designate specific damage type, by using `1d8[fire]` for example.
