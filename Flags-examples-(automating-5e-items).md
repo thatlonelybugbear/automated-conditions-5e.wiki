@@ -20,11 +20,10 @@ value: radius=10;allies;singleAura;includeSelf;auraActor.abilities.cha.mod
 
 ## Grant bonus functionality
 ### Mark a creature
-```
 If an item applies an Active Effect on a target, then you can get a bonus to your damage when you attack by using
+```
 key: flags.automated-conditions-5e.grants.damage.bonus
 mode: Override
 value: bonus=1d6; effectOriginTokenId === tokenId && (mwak || rwak)
-
-This will add an extra 1d6 of the base weapon damage type, when the attacker is the source of the mark, and attacks with a melee or weapon ranged attack
 ```
+This will add an extra 1d6 of the base weapon damage type, when the attacker is the source of the mark, and attacks with a melee or weapon ranged attack
