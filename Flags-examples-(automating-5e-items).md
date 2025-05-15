@@ -14,7 +14,7 @@ value: riderStatuses.prone && (dex || str)
 ```
 key: flags.automated-conditions-5e.aura.save.bonus
 mode: Override
-value: radius=10;allies;singleAura;includeSelf;auraActor.abilities.cha.mod
+value: bonus=auraActor.abilities.cha.mod; radius=10; allies; singleAura; includeSelf
 ```
 
 ***
