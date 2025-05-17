@@ -36,7 +36,7 @@ Designate specific damage type, by using `1d8[fire]` for example.
 ```
 key: flags.automated-conditions-5e.attack.advantage
 mode: Override
-value: (distance > 5 && checkNearby(opponentId, 'different', 5, {count: 1})) || (distance <= 5 && checkNearby(opponentId, 'different', 5, {count: 2}))
+value: checkNearby(opponentId, 'different', 5, {count:distance <= 5 ? 2 : 1}) 
 ```
 You have advantage on attacks if:
 - attacking a creature more than 5 ft away and there is an *enemy* of the target within 5 ft of it
