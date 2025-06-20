@@ -4,7 +4,7 @@ If an activity would trigger a save against applying an effect to add prone stat
 ```
 key: flags.automated-conditions-5e.save.advantage
 mode: Override
-value: riderStatuses.prone && ('dex' || 'str')
+value: riderStatuses.prone && ['dex', 'str'].include(options.ability)
 ```
 
 ***
@@ -25,7 +25,7 @@ If an item/activity applies an Active Effect on a target, then the source actor 
 ```
 key: flags.automated-conditions-5e.grants.damage.bonus
 mode: Override
-value: bonus=1d6; effectOriginTokenId === tokenId && ('mwak' || 'rwak')
+value: bonus=1d6; effectOriginTokenId === tokenId && ['mwak', 'rwak'].includes(activity.actionType);
 ```
 This will add an extra 1d6 of the base weapon damage type, when the attacker is the source of the mark, and attacks with a melee or weapon ranged attack.
 Designate specific damage type, by using `1d8[fire]` for example.
