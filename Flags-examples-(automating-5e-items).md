@@ -4,7 +4,7 @@ If an activity would trigger a save against applying an effect to add prone stat
 ```
 key: flags.automated-conditions-5e.save.advantage
 mode: Override
-value: riderStatuses.prone && ['dex', 'str'].include(options.ability)
+value: riderStatuses.prone && ['dex', 'str'].includes(options.ability)
 ```
 
 ***
@@ -21,7 +21,7 @@ If an enemy creature within 60 units of distance rolls a save associated with an
 ```
 key: flags.automated-conditions-5e.aura.save.disadvantage
 mode: Override
-value: radius=60; enemies; ['fire', 'radiant'].some(d=>activity.damageTypes.include(d))
+value: radius=60; enemies; ['fire', 'radiant'].some(d=>activity.damageTypes.includes(d))
 //or
 value: radius=60; enemies; fire; radiant;
 ```
