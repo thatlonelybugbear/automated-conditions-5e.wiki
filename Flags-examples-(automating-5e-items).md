@@ -16,6 +16,15 @@ key: flags.automated-conditions-5e.aura.save.bonus
 mode: Override
 value: bonus=auraActor.abilities.cha.mod; radius=10; allies; singleAura; includeSelf
 ```
+### Aura of save disadvantage
+If an enemy creature within 60 units of distance rolls a save associated with an activity doing Fire or Radiant damage, they get disadvantage;
+```
+key: flags.automated-conditions-5e.aura.save.disadvantage
+mode: Override
+value: radius=60; enemies; ['fire', 'radiant'].some(d=>activity.damageTypes.include(d))
+//or
+value: radius=60; enemies; fire; radiant;
+```
 
 ***
 
