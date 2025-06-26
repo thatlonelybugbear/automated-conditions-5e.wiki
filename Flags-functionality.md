@@ -183,23 +183,23 @@ If the roll involves a specific action or item, you'll also have access to:
 
 All these are accessible directly as paths. For example:
 ```text
-('mgc' && 'fin') || ('Claw' && 'poison')   // true if either an the roll involves a magical finesse weapon, or one named Claw and dealing poison damage
+(itemProperties.mgc && itemProperties.fin) || (itemName.Claw && damageTypes.poison)   // true if either an the roll involves a magical finesse weapon, or one named Claw and dealing poison damage
 ```
 
 ### 🔥 Damage Types
 If the activity deals specific damage types, each one is added to the sandbox:
 ```text
-cold || fire  // true if the damage type is either cold or fire
+damageTypes.cold || damageTypes.fire  // true if the damage type is either cold or fire
 ```
 
 ### ⚔️ Action Types
 If the activity has an action type (e.g., `mwak`, `rsak`, `save`, etc.), that is also flagged:
 ```text
-mwak // true for Melee Weapon Attack
+actionType.mwak // true for Melee Weapon Attack
 ```
 These work in combination with other flags:
 ```text
-mwak && fire // true for fire-dealing melee weapon attacks
+actionType.mwak && damageType.fire // true for fire-dealing melee weapon attacks
 ```
 
 ---
