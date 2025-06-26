@@ -2,6 +2,8 @@
 
 AC5e processes Active Effects with relevant module flags. If the effect's condition evaluates to `true`, it alters the relevant roll accordingly.
 
+> 💡 `ac5e.logEvaluationData = true` - the available evaluation data will be logged in console after creation. A quick way to familiarize yourselves with what is available to use!
+
 ---
 
 ## 📦 Flag Types
