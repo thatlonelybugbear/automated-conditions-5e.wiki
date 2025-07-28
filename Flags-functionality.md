@@ -63,19 +63,25 @@ Replace `ACTIONTYPE` with a roll type to affect:
 
 Replace `MODE` with one of the following:
 
-- `advantage` — Grants advantage  
-- `disadvantage` — Imposes disadvantage  
-- `critical` — Forces a critical success  
-- `fumble` — Forces a critical failure  
-- `success` — Treats the roll as a success  
-- `fail` — Treats the roll as a failure  
-- `bonus` — Adds a numeric or calculated bonus  
+- `advantage` - Grants advantage  
+- `disadvantage` - Imposes disadvantage  
+- `critical` - Forces a critical success  
+- `fumble` - Forces a critical failure  
+- `success` - Treats the roll as a success  
+- `fail` - Treats the roll as a failure  
+- `bonus` - Adds a numeric or calculated bonus  
   - When using `MODE = bonus`, include: `bonus=XXX;` where XXX is:
     - A fixed number (e.g., bonus=2;)
     - A formula, referencing actors via:
-      - `@` or `rollingActor` — e.g., `@abilities.cha.mod` or `rollingActor.cha.mod`
-      - `#` or `targetActor` — e.g., `##attributes.spell.dc` or `targetActor.concentration.effects.size`
-      - `auraActor` — e.g., `auraActor.attributes.ac.value` for any aura related ones.
+      - `@` or `rollingActor` - e.g., `@abilities.cha.mod` or `rollingActor.cha.mod`
+      - `#` or `targetActor` - e.g., `##attributes.spell.dc` or `targetActor.concentration.effects.size`
+      - `auraActor` - e.g., `auraActor.attributes.ac.value` for any aura related ones.
+- `modifier` - Adds max or min modfiers to d20 rolls:
+   - `modifier=rollingActor.attributes.hp.pct > 50 ? 'min15' : 'max10'` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
+- `criticalThreshold` - Alters the threshold for critical on d20 attack rolls.
+   - `threshold=opponentActor.creature.includes('dragon') ? 15 : '+2'` which, when the opponent is a Dragon, will set the critical threshold to `15` if currently is higher, or will add to the current actor's critical threshold `+2`, which if it was 20 to start with, will move it to 22, making it unable to crit ;)
+   - To lower the critical threshold by a static value, use `threshold='-5'` which will lower it by 5.
+   - You can also use dice rolls either in additive form `-1d4` (lowering by 1d4) or static form `1d20` (overriding the current to the result of the roll)
 
 ---
 
