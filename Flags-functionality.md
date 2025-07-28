@@ -91,7 +91,7 @@ Conditions are **semicolon-separated** expressions evaluated using a dynamic "sa
 The sandbox contains detailed data about the actor performing the roll, potential targets, and other contextual information. This data can be referenced in condition expressions like so:
 
 ```js
-rollingActor.abilities.cha.mod >= 4 &&  targetActor.attributes.hp.value < 10 && ['fire', 'cold'].some(type=>activity.damageTypes.includes(type)); targetActor.statuses.incapacitated;
+rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.value < 10 && ['fire', 'cold'].some(type=>damageTypes[type]); opponentActor.statuses.incapacitated;
 ```
 
 #### Actor Roles in the Sandbox
@@ -108,7 +108,7 @@ Depending on the type of roll, actors are categorized like this:
 ---
 #### What Data Can I Use?
 
-Each `<actorType>` (e.g. `rollingActor`, `targetActor`) includes the following:
+Each `<actorType>` (e.g. `rollingActor`, `opponentActor`) includes the following:
 
 #### ✅ `system` Data (Actor's abilities, attributes, etc.)
 This mirrors the Foundry system data structure. Example fields:
@@ -156,13 +156,13 @@ In addition to actor data, some useful values are also available:
 | `isInitiative`         | `true` if this is an initiative roll |
 | `isDeathSave`          | `true` if this is a death saving throw |
 | `isTurn`               | `true` if it's currently the rolling actor's turn |
-| `isTargetTurn`         | `true` if it's the target's turn |
+| `isOpponentTurn`       | `true` if it's the opponent's turn |
 | `canSee`               | `true` if the rolling actor can see the target |
-| `isSeen`               | `true` if the target can see the rolling actor |
+| `isSeen`               | `true` if the opponent can see the rolling actor |
 | `spellLevel`           | spell level if relevant
 | `worldTime`            | Current world time in seconds |
 | `tokenId`              | Rolling actor's active token ID |
-| `targetId`             | Targeted token's ID if any |
+| `opponentId`           | The opponent token's ID if any |
 | `effectOriginTokenId ` | ID of the effect's origin active token |
 
 ### 🔧 Activity and Item Data
