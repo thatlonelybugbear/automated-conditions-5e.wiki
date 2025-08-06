@@ -97,7 +97,7 @@ Conditions are **semicolon-separated** expressions evaluated using a dynamic "sa
 The sandbox contains detailed data about the actor performing the roll, potential targets, and other contextual information. This data can be referenced in condition expressions like so:
 
 ```js
-rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.value < 10 && ['fire', 'cold'].some(type=>damageTypes[type]); opponentActor.statuses.incapacitated;
+rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && ['fire', 'cold'].some(type=>damageTypes[type]); opponentActor.statuses.incapacitated;
 ```
 
 #### Keywords in effect's value field
