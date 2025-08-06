@@ -81,7 +81,7 @@ Replace `MODE` with one of the following:
 - `criticalThreshold` - Alters the threshold for critical on d20 attack rolls.
    - `threshold=opponentActor.creatureType.includes('dragon') ? 15 : '+2'` which, when the opponent is a Dragon, will set the critical threshold to `15` if currently is higher, otherwise will add to the current actor's critical threshold `+2`, which if it was 20 to start with, will move it to 22, making it unable to crit :wink:
    - To lower the critical threshold by a static value, use `threshold='-5'` which will lower it by 5.
-   - You can also use dice rolls either in additive form `-1d4` (lowering by 1d4) or static form, like `1d20` (overriding the current with the result of the roll)
+   - You can also use dice rolls either in additive form `'-1d4'` (lowering by 1d4) or static form, like `'1d20'` (overriding the current with the result of the roll)
 
 ---
 
