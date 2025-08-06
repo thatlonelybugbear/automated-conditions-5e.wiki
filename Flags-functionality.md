@@ -100,6 +100,16 @@ The sandbox contains detailed data about the actor performing the roll, potentia
 rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.value < 10 && ['fire', 'cold'].some(type=>damageTypes[type]); opponentActor.statuses.incapacitated;
 ```
 
+#### Keywords in effect's value field
+
+| Key                    | Description |
+|------------------------|-------------|
+| `itemLimited`          | Will limit the effect to rolls of the source item |
+| `once`                 | Will apply the effect once |
+| `usesCount`            | Will limit the effect to the number of uses provided |
+
+> When using `once` or `usesCount` and the uses are depleted, the effect will either be disabled or deleted, based on it being a transfer effect or not.
+
 #### Actor Roles in the Sandbox
 
 Depending on the type of roll, actors are categorized like this:
@@ -108,8 +118,9 @@ Depending on the type of roll, actors are categorized like this:
 - **`opponentActor`** – the opposing actor (if any). For example:
   - During an **attack**, this is the target of the attack.
   - During a **saving throw**, this is the actor whose item or effect triggered the save.
-    - `targetActor` will be deprecated from AC5e v13.502.2
+    - `targetActor` for backwards compatibility only; use opponentActor instead.
 - **`auraActor`** – only present if the roll is affected by an aura. Represents the aura's source.
+- **`effectOriginActor`** - the actor that is the owner/source of the origin of an effect.
 
 ---
 #### What Data Can I Use?
@@ -135,8 +146,9 @@ rollingActor.tokenUuid            // Unique token UUID
 
 #### ✅ `effects` and equipment
 ```js
+rollingActor.currencyWeight
 rollingActor.effects              // List of active effects
-rollingActor.equippedItems       // Array of equipped item names
+rollingActor.equippedItems        // Array of equipped item names
 ```
 
 #### ✅ `statuses`
@@ -157,19 +169,43 @@ In addition to actor data, some useful values are also available:
 
 | Key                    | Description |
 |------------------------|-------------|
-| `distance`             | Distance between rolling and target token (if any) |
+| `actorId`              | The rolling actor's ID |
+| `actorUuid`            | The rolling actor's UUID |
+| `tokenId`              | Rolling actor's active token ID |
+| `tokenUuid`            | Rolling actor's active token document UUID |
+| `canMove`              | `true` if the rolling actor has at least a non zero movement type |
+| `canSee`               | `true` if the rolling actor can see the target |
+| `isTurn`               | `true` if it's currently the rolling actor's turn |
+| `opponentActorId`      | The opponent actor's ID if any |
+| `opponentActorUuid`    | The opponent actor's UUID if any |
+| `opponentId`           | The opponent token's ID if any |
+| `opponentUuid`         | The opponent token's document UUID if any |
+| `isSeen`               | `true` if the opponent can see the rolling actor |
+| `isOpponentTurn`       | `true` if it's the opponent's turn |
+| `ability`              | the associated ability of a roll; usage `ability.str` |
+| `skill`                | if relevant roll; usage `skill.acr` |
+| `tool`                 | if relevant roll; usage `tool.thief` |
+| `distance`             | Distance between rolling and target token if both available |
+| `hasAttack`            | `true` if the activity has an attack |
+| `hasDamage`            | `true` if the activity deals damage |
+| `hasHealing`           | `true` if the activity heals |
+| `hasSave`              | `true` if the activity is a save |
 | `isConcentration`      | `true` if this is a concentration check |
 | `isInitiative`         | `true` if this is an initiative roll |
 | `isDeathSave`          | `true` if this is a death saving throw |
-| `isTurn`               | `true` if it's currently the rolling actor's turn |
-| `isOpponentTurn`       | `true` if it's the opponent's turn |
-| `canSee`               | `true` if the rolling actor can see the target |
-| `isSeen`               | `true` if the opponent can see the rolling actor |
-| `spellLevel`           | spell level if relevant
+| `isCantrip`            | `true` if the rolling item is a cantrip |
+| `isSpell`              | `true` if the rolling item is a spell |
+| `spellLevel`           | spell slot level used if relevant |
+| `castingLevel`         | spell slot level used if relevant |
+| `baseSpellLevel`       | the item's original spell level if relevant |
+| `scaling`              | the difference between spellLevel and baseSpellLevel if relevant |
+| `attackRollTotal`      | if relevant, available after an attack roll has been made |
+| `attackRollD20`        | if relevant, the attack dice result |
 | `worldTime`            | Current world time in seconds |
-| `tokenId`              | Rolling actor's active token ID |
-| `opponentId`           | The opponent token's ID if any |
-| `effectOriginTokenId ` | ID of the effect's origin active token |
+| `combat`               | some combat data if one is active |
+
+
+| `effectOriginTokenId`  | ID of the effect's origin active token |
 
 ### 🔧 Activity and Item Data
 
