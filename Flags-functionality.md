@@ -26,6 +26,7 @@ Affects **rolls made by other actors** whose token is within range of the source
 - `includeSelf;` – Affects the aura source as well.
 - `allies;` – Affects only allies of the aura source.
 - `enemies;` – Affects only enemies of the aura source.
+- `wallsBlock;` - Walls between the aura source and subject actor will block the aura.
 
 If neither `allies` nor `enemies` is used, the aura affects all tokens in range.
 
