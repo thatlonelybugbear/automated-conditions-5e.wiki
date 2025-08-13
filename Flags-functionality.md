@@ -108,8 +108,15 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 | `itemLimited`          | Will limit the effect to rolls of the source item |
 | `once`                 | Will apply the effect once |
 | `usesCount`            | Will limit the effect to the number of uses provided |
+| `usesCount=origin`     | For actor owned items, uses from the item or activity origin of the effect will be consumed |
+| `usesCount=UUID`       | For actor owned items, uses from the item or activity retrivable by the UUID will be consumed |
+| `usesCount=_, Number`  | If a comma separated Number is added, multiple uses will be consumed if available | 
 
 > When using `once` or `usesCount` and the uses are depleted, the effect will either be disabled or deleted, based on it being a transfer effect or not.
+
+> When using comma separated Number in usesCount, the item or activity will need to have at least that Number of available uses for the effect to apply
+
+> Example: `usesCount=Scene.9gP78CMgo7ZmATt2.Token.B7sWVuLXxDn5v3gS.Actor.sa8PesDM1sZviqJ6.Item.42AGHJQzJZfUYxF9, 2`
 
 #### Actor Roles in the Sandbox
 
