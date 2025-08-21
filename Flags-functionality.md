@@ -79,6 +79,14 @@ Replace `MODE` with one of the following:
       - `auraActor` - e.g., `auraActor.attributes.ac.value` for any aura related ones.
 - `modifier` - Adds max or min modfiers to d20 rolls:
    - `modifier=rollingActor.attributes.hp.pct > 50 ? 'min15' : 'max10'` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
+- Special case `modifyAC` - Adds a numeric or calculated bonus to the AC of actor.
+   - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC or (if no math sign is included in the formula) replace that DC.
+   - You do not need to select an ActionType for that mode, and it will always just affect attack rolls.
+   - `flags.automated-conditions-5e.modifyAC` will modify the AC of the actor it has the affect on.
+   - `flags.automated-conditions-5e.grant.modifyAC` will modify the AC of the target of an attack made by the actor that has the affect on.
+   - `flags.automated-conditions-5e.aura.modifyAC` will modify the AC of the actors in the radius.
+- `modifyDC` - Adds a numeric or calculated bonus to the DC of the rolled action
+   - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC or (if no math sign is included in the formula) replace that DC.
 - `criticalThreshold` - Alters the threshold for critical on d20 attack rolls.
    - `threshold=opponentActor.creatureType.includes('dragon') ? 15 : '+2'` which, when the opponent is a Dragon, will set the critical threshold to `15` if currently is higher, otherwise will add to the current actor's critical threshold `+2`, which if it was 20 to start with, will move it to 22, making it unable to crit :wink:
    - To lower the critical threshold by a static value, use `threshold='-5'` which will lower it by 5.
