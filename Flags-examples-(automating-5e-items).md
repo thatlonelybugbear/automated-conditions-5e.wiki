@@ -4,7 +4,9 @@ If an activity would trigger a save against applying an effect to add prone stat
 ```
 key: flags.automated-conditions-5e.save.advantage
 mode: Override
-value: riderStatuses.prone && ['dex', 'str'].includes(ability)
+value: riderStatuses.prone && ['dex', 'str'].includes(options.ability);
+//or
+value: riderStatuses.prone && ['dex', 'str'].some(a=>ability[a]);
 ```
 
 ***
