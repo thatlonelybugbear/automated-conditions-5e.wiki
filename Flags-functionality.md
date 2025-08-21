@@ -79,7 +79,7 @@ Replace `MODE` with one of the following:
       - `auraActor` - e.g., `auraActor.attributes.ac.value` for any aura related ones.
 - `modifier` - Adds max or min modfiers to d20 rolls:
    - `modifier=rollingActor.attributes.hp.pct > 50 ? 'min15' : 'max10'` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
-- Special case `modifyAC` - Adds a numeric or calculated bonus to the AC of actor.
+- Special case `modifyAC` - Adds a numeric or calculated bonus to the AC of actors.
    - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC or (if no math sign is included in the formula) replace that DC.
    - You do not need to select an ActionType for that mode, and it will always just affect attack rolls.
    - `flags.automated-conditions-5e.modifyAC` will modify the AC of the actor it has the affect on.
