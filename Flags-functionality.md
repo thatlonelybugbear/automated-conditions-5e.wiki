@@ -196,6 +196,7 @@ In addition to actor data, some useful values are also available:
 | `opponentActorUuid`    | The opponent actor's UUID if any |
 | `opponentId`           | The opponent token's ID if any |
 | `opponentUuid`         | The opponent token's document UUID if any |
+| `opponentAC`           | The opponent actor's AC value |
 | `isSeen`               | `true` if the opponent can see the rolling actor |
 | `isOpponentTurn`       | `true` if it's the opponent's turn |
 | `ability`              | the associated ability of a roll; usage `ability.str` |
@@ -217,8 +218,13 @@ In addition to actor data, some useful values are also available:
 | `scaling`              | the difference between spellLevel and baseSpellLevel if relevant |
 | `attackRollTotal`      | if relevant, available after an attack roll has been made |
 | `attackRollD20`        | if relevant, the attack dice result |
+| `attackRollOverAC`     | the attack roll total minus the opponent's AC or undefined |
 | `worldTime`            | Current world time in seconds |
 | `combat`               | some combat data if one is active |
+| `singleTarget`         | true if there is only 1 target selected |
+| For v5.1.x             | |
+| `movementLastSegment`  | when in combat, returns the distance of the attacking token's last movement distance, between the 2 last waypoints) |
+| `movementTurn`         | when in combat returns the distance the attacking token has travelled during that turn |
 
 
 | `effectOriginTokenId`  | ID of the effect's origin active token |
