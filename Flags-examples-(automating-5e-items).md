@@ -11,9 +11,9 @@
 - [Magic Resistance](#magic-resistance)
 - [Pack Tactics](#pack-tactics)
 - [Protection from Evil and Good](#protection-from-evil-and-good)
+- [Sure Footed](#sure-footed)
 - [Thrown Weapon Fighting Style](#thrown-weapon-fighting-style)
 - [Random Examples of Functionality](#random-examples-of-functionality)
-  - [Advantage on Strength or Dexterity saves against being knocked prone](#advantage-on-strength-or-dexterity-saves-against-being-knocked-prone)
   - [Aura of Save Disadvantage](#aura-of-save-disadvantage)
 <hr>
 
@@ -93,23 +93,20 @@ key: flags.automated-conditions-5e.grants.disadvantage.attack
 
 value: ['aberration', 'celestial', 'elemental', 'fey', 'fiend'].some(type => rollingActor.creatureType.includes(type));
 ```
+## Sure Footed
+```
+key: flags.automated-conditions-5e.save.advantage
+
+Either - value: riderStatuses.prone && ['dex', 'str'].some(a=>ability[a]);
+Or - value: riderStatuses.prone && ['dex', 'str'].includes(options.ability);
+```
 ## Thrown Weapon Fighting Style by @Michael 
 ```
 key: flags.automated-conditions-5e.damage.bonus
 
 value: bonus=2; activity.attackMode.includes('thrown');
 ```
-
-## Rider statuses functionality
-### Advantage on Strength or Dexterity saves against being knocked prone
-If an activity would trigger a save against applying an effect to add prone status, you can affect the relevant roll by using
-```
-key: flags.automated-conditions-5e.save.advantage
-
-value: riderStatuses.prone && ['dex', 'str'].includes(options.ability);
-//or
-value: riderStatuses.prone && ['dex', 'str'].some(a=>ability[a]);
-```
+## Random Examples of Functionality
 ### Aura of save disadvantage
 If an enemy creature within 60 units of distance rolls a save associated with an activity doing Fire or Radiant damage, they get disadvantage;
 ```
