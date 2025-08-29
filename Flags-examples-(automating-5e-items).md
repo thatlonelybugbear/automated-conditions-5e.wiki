@@ -3,7 +3,7 @@
 - [Aura of Protection](#aura-of-protection)
 - [Blood Frenzy](#blood-frenzy)
 - [Bloodied Frenzy](#bloodied-frenzy)
-- [Charger (incomplete)](#charger)
+- [Charger (incomplete)](#charger-incomplete)
 - [Danger Sense](#danger-sense)
 - [Disciple of Life](#disciple-of-life)
 - [Dwarven Resilience](#dwarven-resilience)
