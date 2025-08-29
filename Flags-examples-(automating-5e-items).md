@@ -67,7 +67,7 @@ key: flags.automated-conditions-5e.grants.damage.bonus
 
 value: bonus='1d6[force]'; effectOriginTokenId === tokenId && hasAttack;
 
-setup: Activity applies an Active Effect on a target, then the source actor can get a bonus to damage rolls against their mark via
+setup: Activity applies an Active Effect on a target, then the source actor can get a bonus to damage rolls against their mark!
 ```
 ## Magic Resistance
 ```json
