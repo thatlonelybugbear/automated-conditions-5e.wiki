@@ -43,6 +43,12 @@ key: flags.automated-conditions-5e.save.advantage
 
 value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
 ```
+## Charger (incomplete)
+```
+key: flags.automated-conditions-5e.damage.bonus
+
+value: bonus='1d8'; actionType.mwak && movementLastSegment >= 10
+```
 ## Danger Sense
 ```json
 key: flags.automated-conditions-5e.save.advantage
