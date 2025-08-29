@@ -158,6 +158,7 @@ rollingActor.tokenSize            // token.width x token.height
 rollingActor.tokenElevation       // token.document.elevation
 rollingActor.tokenSenses          // List of token's detection modes
 rollingActor.tokenUuid            // Unique token UUID
+rollingActor.combatTurn           // If in combat, its combat turn
 ```
 
 #### ✅ `effects` and equipment
