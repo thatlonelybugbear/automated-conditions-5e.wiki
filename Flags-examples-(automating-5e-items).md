@@ -3,6 +3,7 @@
 - [Aura of Protection](#aura-of-protection)
 - [Blood Frenzy](#blood-frenzy)
 - [Bloodied Frenzy](#bloodied-frenzy)
+- [Bugbear's Surprise Attack](#bugbears-surprise-attack)
 - [Charger (incomplete)](#charger-incomplete)
 - [Danger Sense](#danger-sense)
 - [Disciple of Life](#disciple-of-life)
@@ -42,6 +43,12 @@ value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
 key: flags.automated-conditions-5e.save.advantage
 
 value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
+```
+## Bugbear's Surprise Attack
+```
+key: flags.automated-conditions-5e.damage.bonus
+
+value: bonus='2d6'; hasAttack && combat.round === 1 && rollingActor.combatTurn < opponentActor.combatTurn
 ```
 ## Charger (incomplete)
 ```
