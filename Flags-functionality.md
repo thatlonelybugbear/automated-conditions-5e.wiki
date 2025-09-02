@@ -158,7 +158,7 @@ rollingActor.tokenSize            // token.width x token.height
 rollingActor.tokenElevation       // token.document.elevation
 rollingActor.tokenSenses          // List of token's detection modes
 rollingActor.tokenUuid            // Unique token UUID
-rollingActor.combatTurn           // If in combat, its combat turn
+rollingActor.combatTurn           // If in combat, its combat turn (Number starting from 0, for the one with highest initiative)
 rollingActor.isTurn               // If in combat, true if it is that actor's turn
 rollingActor.movementTurn         // If in combat, the movement during its last turn
 rollingActor.movementLastSegment  // If in combat, the distance travelled in the last segment (last 2 way points) of its movement during its last turn.
