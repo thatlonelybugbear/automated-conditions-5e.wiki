@@ -159,6 +159,9 @@ rollingActor.tokenElevation       // token.document.elevation
 rollingActor.tokenSenses          // List of token's detection modes
 rollingActor.tokenUuid            // Unique token UUID
 rollingActor.combatTurn           // If in combat, its combat turn
+rollingActor.isTurn               // If in combat, true if it is that actor's turn
+rollingActor.movementTurn         // If in combat, the movement during its last turn
+rollingActor.movementLastSegment  // If in combat, the distance travelled in the last segment (last 2 way points) of its movement during its last turn.
 ```
 
 #### ✅ `effects` and equipment
@@ -224,8 +227,8 @@ In addition to actor data, some useful values are also available:
 | `combat`               | some combat data if one is active |
 | `singleTarget`         | true if there is only 1 target selected |
 | For v5.1.x             | |
-| `movementLastSegment`  | when in combat, returns the distance of the attacking token's last movement distance, between the 2 last waypoints) |
-| `movementTurn`         | when in combat returns the distance the attacking token has travelled during that turn |
+| `movementLastSegment`  | when in combat, returns the distance of the rollingActor's token's last movement distance, between the 2 last waypoints) |
+| `movementTurn`         | when in combat returns the distance the rollingActor's token has travelled during that turn |
 
 
 | `effectOriginTokenId`  | ID of the effect's origin active token |
