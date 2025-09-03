@@ -98,7 +98,7 @@ value: checkNearby(opponentId, 'different', 5, {count:distance <= 5 ? 2 : 1})
 ```
 key: flags.automated-conditions-5e.grants.disadvantage.attack
 
-value: ['aberration', 'celestial', 'elemental', 'fey', 'fiend'].some(type => rollingActor.creatureType.includes(type));
+value: ['aberration', 'celestial', 'elemental', 'fey', 'fiend', 'undead'].some(type => rollingActor.creatureType.includes(type));
 ```
 ## Sure Footed
 ```
