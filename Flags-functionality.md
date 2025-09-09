@@ -1,4 +1,4 @@
-# 🎯 Automated Conditions 5e: Roll Flags Guide
+# Automated Conditions 5e: Roll Flags Guide
 
 AC5e processes Active Effects with relevant module flags. If the effect's condition evaluates to `true`, it alters the relevant roll accordingly.
 
@@ -6,7 +6,7 @@ AC5e processes Active Effects with relevant module flags. If the effect's condit
 
 ---
 
-## 📦 Flag Types
+## Flag Types
 
 ### `flags.automated-conditions-5e.ACTIONTYPE.MODE`
 
@@ -38,7 +38,7 @@ Affects **rolls made against the actor** (i.e., when the actor is the *target* o
 
 ---
 
-## 🛠 How to Use
+## How to Use
 
 ### Step 1: Choose `ACTIONTYPE`
 
@@ -99,7 +99,7 @@ Replace `MODE` with one of the following:
 
 Conditions are **semicolon-separated** expressions evaluated using a dynamic "sandbox" of data relevant to the current roll.
 
-> ✅ If **any one condition is true**, the roll is affected.
+> 💡 If **any one condition is true**, the roll is affected.
 
 #### What Is the Evaluation Sandbox?
 
@@ -143,14 +143,14 @@ Depending on the type of roll, actors are categorized like this:
 
 Each `<actorType>` (e.g. `rollingActor`, `opponentActor`) includes the following:
 
-#### ✅ `system` Data (Actor's abilities, attributes, etc.)
+#### `system` Data (Actor's abilities, attributes, etc.)
 This mirrors the Foundry system data structure. Example fields:
 ```js
 rollingActor.abilities.cha.mod       // Charisma modifier
 rollingActor.attributes.hp.value     // Current HP
 ```
 
-#### ✅ `token` Data (from the active scene token)
+#### `token` Data (from the active scene token)
 Includes token-specific information:
 ```js
 rollingActor.token.name
@@ -164,20 +164,20 @@ rollingActor.movementTurn         // If in combat, the movement during its last 
 rollingActor.movementLastSegment  // If in combat, the distance travelled in the last segment (last 2 way points) of its movement during its last turn.
 ```
 
-#### ✅ `effects` and equipment
+#### `effects` and equipment
 ```js
 rollingActor.currencyWeight
 rollingActor.effects              // List of active effects
 rollingActor.equippedItems        // Array of equipped item names
 ```
 
-#### ✅ `statuses`
+#### `statuses`
 Includes token statuses like `prone`, `bloodied`, etc.
 ```js
 rollingActor.statuses.prone  // true if the rolling actor is prone
 ```
 
-#### ✅ Creature Type
+#### Creature Type
 An Array of data, derived from race or custom type:
 ```js
 rollingActor.creatureType.includes('elemental') || targetActor.creatureType.includes('green')
@@ -233,7 +233,7 @@ In addition to actor data, some useful values are also available:
 
 | `effectOriginTokenId`  | ID of the effect's origin active token |
 
-### 🔧 Activity and Item Data
+### Activity and Item Data
 
 If the roll involves a specific action or item, you'll also have access to:
 
@@ -254,13 +254,13 @@ All these are accessible directly as paths. For example:
 (itemProperties.mgc && itemProperties.fin) || (itemName.Claw && damageTypes.poison)   // true if either an the roll involves a magical finesse weapon, or one named Claw and dealing poison damage
 ```
 
-### 🔥 Damage Types
+### Damage Types
 If the activity deals specific damage types, each one is added to the sandbox:
 ```text
 damageTypes.cold || damageTypes.fire  // true if the damage type is either cold or fire
 ```
 
-### ⚔️ Action Types
+### Action Types
 If the activity has an action type (e.g., `mwak`, `rsak`, `save`, etc.), that is also flagged:
 ```text
 actionType.mwak // true for Melee Weapon Attack
@@ -272,7 +272,7 @@ actionType.mwak && damageType.fire // true for fire-dealing melee weapon attacks
 
 ---
 
-## 📚 Config and Utilities
+## Config and Utilities
 
 The sandbox also exposes some config constants:
 ```js
