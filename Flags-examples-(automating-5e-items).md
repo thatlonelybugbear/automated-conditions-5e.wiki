@@ -11,6 +11,7 @@
 - [Hunter's Mark](#hunters-mark)
 - [Magic Resistance](#magic-resistance)
 - [Pack Tactics](#pack-tactics)
+- [Potent Spellcasting](#potent-spellcasting)
 - [Protection from Evil and Good](#protection-from-evil-and-good)
 - [Sure Footed](#sure-footed)
 - [Thrown Weapon Fighting Style](#thrown-weapon-fighting-style)
@@ -93,6 +94,12 @@ value: mgc
 key: flags.automated-conditions-5e.attack.advantage
 
 value: checkNearby(opponentId, 'different', 5, {count:distance <= 5 ? 2 : 1}) 
+```
+## Potent Spellcasting
+```
+key: flags.automated-conditions-5e.damage.bonus
+
+value: bonus='2d6'; item.sourceClass === 'cleric' && isCantrip;
 ```
 ## Protection from Evil and Good
 ```
