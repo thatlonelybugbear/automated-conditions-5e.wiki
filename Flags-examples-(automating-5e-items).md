@@ -99,7 +99,7 @@ value: checkNearby(opponentId, 'different', 5, {count:distance <= 5 ? 2 : 1})
 ```
 key: flags.automated-conditions-5e.damage.bonus
 
-value: bonus='2d6'; item.sourceClass === 'cleric' && isCantrip;
+value: bonus=rollingActor.abilities.wis.mod; item.sourceClass === 'cleric' && isCantrip;
 ```
 ## Protection from Evil and Good
 ```
