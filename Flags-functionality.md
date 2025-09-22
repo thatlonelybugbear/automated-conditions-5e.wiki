@@ -124,9 +124,11 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 
 > When using comma separated Number in usesCount, the item or activity will need to have at least that Number of available uses for the effect to apply
 
-> Example: `usesCount=Scene.9gP78CMgo7ZmATt2.Token.B7sWVuLXxDn5v3gS.Actor.sa8PesDM1sZviqJ6.Item.42AGHJQzJZfUYxF9, 2`
+> Examples:
 
-> Examples: `bonus='1d6[force]'; once; itemLimited; opponentActor.attributes.hp.pct < 50`
+>`usesCount=Scene.9gP78CMgo7ZmATt2.Token.B7sWVuLXxDn5v3gS.Actor.sa8PesDM1sZviqJ6.Item.42AGHJQzJZfUYxF9, 2`
+
+>`bonus='1d6[force]'; once; itemLimited; opponentActor.attributes.hp.pct < 50 && opponentActor.statuses.prone`
 
 #### Actor Roles in the Sandbox
 
@@ -182,7 +184,7 @@ rollingActor.statuses.prone  // true if the rolling actor is prone
 #### Creature Type
 An Array of data, derived from race or custom type:
 ```js
-rollingActor.creatureType.includes('elemental') || targetActor.creatureType.includes('green')
+rollingActor.creatureType.includes('elemental') || opponentActor.creatureType.includes('green')
 ```
 
 ### Global or Roll-Specific Context
