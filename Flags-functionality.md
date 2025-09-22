@@ -75,7 +75,7 @@ Replace `MODE` with one of the following:
     - A fixed number (e.g., bonus=2;)
     - A formula, referencing actors via:
       - `@` or `rollingActor` - e.g., `@abilities.cha.mod` or `rollingActor.cha.mod`
-      - `#` or `targetActor` - e.g., `##attributes.spell.dc` or `targetActor.concentration.effects.size`
+      - `#` or `opponentActor` - e.g., `##attributes.spell.dc` or `opponentActor.concentration.effects.size`
       - `auraActor` - e.g., `auraActor.attributes.ac.value` for any aura related ones.
 - `modifier` - Adds max or min modfiers to d20 rolls:
    - `modifier=rollingActor.attributes.hp.pct > 50 ? 'min15' : 'max10'` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
