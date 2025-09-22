@@ -126,6 +126,8 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 
 > Example: `usesCount=Scene.9gP78CMgo7ZmATt2.Token.B7sWVuLXxDn5v3gS.Actor.sa8PesDM1sZviqJ6.Item.42AGHJQzJZfUYxF9, 2`
 
+> Examples: `bonus='1d6[force]'; once; itemLimited; opponentActor.attributes.hp.pct < 50`
+
 #### Actor Roles in the Sandbox
 
 Depending on the type of roll, actors are categorized like this:
