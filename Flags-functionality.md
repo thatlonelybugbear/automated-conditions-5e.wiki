@@ -170,7 +170,7 @@ rollingActor.hasArmor             // If the actor has a suit of armor equipped
 rollingActor.hasArmorLight        // If the armor equipped is light
 rollingActor.hasArmorMedium       // If the armor equipped is medium
 rollingActor.hasArmorHeavy        // If the armor equipped is heavy
-rollingActor.hasShield            // f the actor has a shield equipped
+rollingActor.hasShield            // If the actor has a shield equipped
 ```
 
 #### `effects` and equipment
