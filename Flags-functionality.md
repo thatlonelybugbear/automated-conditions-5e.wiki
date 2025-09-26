@@ -166,6 +166,11 @@ rollingActor.combatTurn           // If in combat, its combat turn (Number start
 rollingActor.isTurn               // If in combat, true if it is that actor's turn
 rollingActor.movementTurn         // If in combat, the movement during its last turn
 rollingActor.movementLastSegment  // If in combat, the distance travelled in the last segment (last 2 way points) of its movement during its last turn.
+rollingActor.hasArmor             // If the actor has a suit of armor equipped
+rollingActor.hasArmorLight        // If the armor equipped is light
+rollingActor.hasArmorMedium       // If the armor equipped is medium
+rollingActor.hasArmorHeavy        // If the armor equipped is heavy
+rollingActor.hasShield            // f the actor has a shield equipped
 ```
 
 #### `effects` and equipment
