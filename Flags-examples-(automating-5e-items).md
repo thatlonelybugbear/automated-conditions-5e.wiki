@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- [Assassinate](#assassinate)
 - [Aura of Protection](#aura-of-protection)
 - [Blood Frenzy](#blood-frenzy)
 - [Bloodied Frenzy](#bloodied-frenzy)
@@ -21,6 +22,12 @@
 
 > 💡 The active effect's change mode doesn't matter currently. Recommendation, use Override.
 
+## Assassinate
+```
+key: flags.automated-conditions-5e.attack.advantage
+
+value: combat.round === 1 && rollingActor.combatTurn < opponentActor.combatTurn
+```
 ## Aura of Protection
 ```
 key: flags.automated-conditions-5e.aura.save.bonus
