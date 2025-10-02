@@ -66,7 +66,7 @@ key: flags.automated-conditions-5e.damage.bonus
 value: bonus='1d8'; actionType.mwak && movementLastSegment >= 10
 ```
 ## Cloak of Flies
-Needs two active effect entries
+Needs two active effects
 ```
 === Effect 1 ===
 key: flags.automated-conditions-5e.check.disadvantage
