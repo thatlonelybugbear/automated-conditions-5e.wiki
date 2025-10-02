@@ -72,6 +72,7 @@ Needs two active effect entries
 key: flags.automated-conditions-5e.check.disadvantage
 
 value: ability.cha && !skill.itm
+
 === Effect 2 ===
 key: flags.automated-conditions-5e.check.advantage
 
