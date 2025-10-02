@@ -77,20 +77,26 @@ Replace `MODE` with one of the following:
       - `@` or `rollingActor` - e.g., `@abilities.cha.mod` or `rollingActor.cha.mod`
       - `#` or `opponentActor` - e.g., `##attributes.spell.dc` or `opponentActor.concentration.effects.size`
       - `auraActor` - e.g., `auraActor.attributes.ac.value` for any aura related ones.
-- `modifier` - Adds max or min modfiers to d20 rolls:
-   - `modifier=rollingActor.attributes.hp.pct > 50 ? 'min15' : 'max10'` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
+- `modifier`:
+   - Adds `max` or `min` modfiers to **d20 rolls**: `modifier=rollingActor.attributes.hp.pct > 50 ? 'min15' : 'max10'` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
+   - Adds [Foundry roll modifiers](https://foundryvtt.com/article/dice-modifiers/) to **damage rolls**.
+      - Use `modifier='adv'` for damage _advantage_ and `modifier='dis'` for _disadvantage_.
 - Special case `modifyAC` - Adds a numeric or calculated bonus to the AC of actors.
-   - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC or (if no math sign is included in the formula) replace that DC.
+   - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC.
+   - Or include `set=XXX` in the effect value to **set** the AC to the specified value (number or dice roll).
    - You do not need to select an ActionType for that mode, and it will always just affect attack rolls.
    - `flags.automated-conditions-5e.modifyAC` will modify the AC of the actor it has the affect on.
    - `flags.automated-conditions-5e.grant.modifyAC` will modify the AC of the target of an attack made by the actor that has the affect on.
    - `flags.automated-conditions-5e.aura.modifyAC` will modify the AC of the actors in the radius.
-- `modifyDC` - Adds a numeric or calculated bonus to the DC of the rolled action
-   - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC or (if no math sign is included in the formula) replace that DC.
+- `modifyDC`: Adds a numeric or calculated bonus to the DC of the rolled action
+   - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC.
+   - Or include `set=XXX` in the effect value to **set** the DC to the specified value (number or dice roll).
 - `criticalThreshold` - Alters the threshold for critical on d20 attack rolls.
-   - `threshold=opponentActor.creatureType.includes('dragon') ? 15 : '+2'` which, when the opponent is a Dragon, will set the critical threshold to `15` if currently is higher, otherwise will add to the current actor's critical threshold `+2`, which if it was 20 to start with, will move it to 22, making it unable to crit :wink:
-   - To lower the critical threshold by a static value, use `threshold='-5'` which will lower it by 5.
-   - You can also use dice rolls either in additive form `'-1d4'` (lowering by 1d4) or static form, like `'1d20'` (overriding the current with the result of the roll)
+   - `threshold=opponentActor.creatureType.includes('dragon') ? -2 : -1` which, when the opponent is a Dragon, will reduce the critical threshold by `2`, otherwise it is reduced by 1. If you increase the critical threshold to more than 20, you won't be able to crit :wink:
+   - You can also use dice rolls, `threshold='1d4'` will add the result to the critical threhold
+   - Or include `set=XXX` in the effect value to **set** the critical threshold to the specified value (number or dice roll).
+
+> 💡 For `criticalThreshold`, `modifyAC` and `modifyDC` flags, you can use `set=` instead of the normal `threshold` or `bonus`, to **set** the value provided, instead of adding or subtracting from the actor values.
 
 ---
 
