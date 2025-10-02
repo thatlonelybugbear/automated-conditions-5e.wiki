@@ -225,6 +225,10 @@ In addition to actor data, some useful values are also available:
 | `tool`                 | if relevant roll; usage `tool.thief` |
 | `distance`             | Distance between rolling and target token if both available |
 | `hasAttack`            | `true` if the activity has an attack |
+| `hasAdvantage`         | `true` if the attack had advantage |
+| `hasDisavantage`       | `true` if the attack had disadvantage |
+| `isCritical`           | `true` if the attack was a critical |
+| `isFumble`             | `true` if the attack was a fumble |
 | `hasDamage`            | `true` if the activity deals damage |
 | `hasHealing`           | `true` if the activity heals |
 | `hasSave`              | `true` if the activity is a save |
