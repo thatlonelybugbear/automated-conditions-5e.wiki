@@ -6,6 +6,7 @@
 - [Bloodied Frenzy](#bloodied-frenzy)
 - [Bugbear's Surprise Attack](#bugbears-surprise-attack)
 - [Charger (incomplete)](#charger-incomplete)
+- [Cloak of Flies](#cloak-of-flies)
 - [Danger Sense](#danger-sense)
 - [Disciple of Life](#disciple-of-life)
 - [Dwarven Resilience](#dwarven-resilience)
@@ -63,6 +64,18 @@ value: bonus='2d6'; hasAttack && combat.round === 1 && rollingActor.combatTurn <
 key: flags.automated-conditions-5e.damage.bonus
 
 value: bonus='1d8'; actionType.mwak && movementLastSegment >= 10
+```
+## Cloak of Flies
+Needs two active effect entries
+```
+=== Effect 1 ===
+key: flags.automated-conditions-5e.check.disadvantage
+
+value: ability.cha && !skill.itm
+=== Effect 2 ===
+key: flags.automated-conditions-5e.check.advantage
+
+value: ability.cha && skill.itm
 ```
 ## Danger Sense
 ```
