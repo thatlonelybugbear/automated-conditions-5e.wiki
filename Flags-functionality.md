@@ -164,6 +164,7 @@ rollingActor.attributes.hp.value     // Current HP
 Includes token-specific information:
 ```js
 rollingActor.token.name
+rollingActor.uuid                 // the token.actor.uuid
 rollingActor.tokenSize            // token.width x token.height
 rollingActor.tokenElevation       // token.document.elevation
 rollingActor.tokenSenses          // List of token's detection modes
@@ -182,8 +183,9 @@ rollingActor.hasShield            // If the actor has a shield equipped
 #### `effects` and equipment
 ```js
 rollingActor.currencyWeight
-rollingActor.effects              // List of active effects
-rollingActor.equippedItems        // Array of equipped item names
+rollingActor.effects                   // List of enabled active effects
+rollingActor.equippedItems.names       // Array of equipped item names
+rollingActor.equippedItems.identifiers // Array of equipped item identifiers
 ```
 
 #### `statuses`
