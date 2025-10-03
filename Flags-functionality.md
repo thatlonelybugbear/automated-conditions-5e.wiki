@@ -304,7 +304,7 @@ CONFIG = {
 ```
 And helpers like:
 ```js
-ac5e.checkDistance(), ac5e.checkVisibility(), ac5e.checkCreatureType(), ac5e.checkArmor()
+checkDistance(), checkVisibility(), checkCreatureType(), checkArmor()
 ```
 
 ---
