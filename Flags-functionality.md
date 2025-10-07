@@ -266,9 +266,11 @@ If the roll involves a specific action or item, you'll also have access to:
 - `activity.damageTypes` — array of damage types involved
 
 ### `item`
-- `item.name`, `item.type`, `item.school` (for spells)
+- `item.name`, `item.school` (for spells), etc
 - `item.identifier`
-- `item.properties`
+- `item.properties` or `itemProperties`
+- `item.type` is essentially an object that contains the basic data of the item rolled, for example: `{value: 'martialR', baseItem: 'longbow', label: 'Martial Ranged', identifier: 'Compendium.dnd5e.equipment24.Item.phbwepLongbow000'}`
+- `itemType` is one of the following `equipment`, `feat`, `spell`, `tool`, `weapon` etc (full list in `CONFIG.Item.typeLabels`)
 
 All these are accessible directly as paths. For example:
 ```text
