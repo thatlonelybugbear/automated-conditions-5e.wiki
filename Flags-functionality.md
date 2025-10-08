@@ -151,53 +151,53 @@ Depending on the type of roll, actors are categorized like this:
 ---
 #### What Data Can I Use?
 
-Each `<actorType>` (e.g. `rollingActor`, `opponentActor`) includes the following:
+Each actor type (`xxxActor`, matching the one mentioned just above, eg rollingActor, auraActor) includes the following
 
 #### `system` Data (Actor's abilities, attributes, etc.)
 This mirrors the Foundry system data structure. Example fields:
 ```js
-rollingActor.abilities.cha.mod       // Charisma modifier
-rollingActor.attributes.hp.value     // Current HP
+xxxActor.abilities.cha.mod       // Charisma modifier
+xxxActor.attributes.hp.value     // Current HP
 ```
 
 #### `token` Data (from the active scene token)
 Includes token-specific information:
 ```js
-rollingActor.token.name
-rollingActor.uuid                 // the token.actor.uuid
-rollingActor.tokenSize            // token.width x token.height
-rollingActor.tokenElevation       // token.document.elevation
-rollingActor.tokenSenses          // List of token's detection modes
-rollingActor.tokenUuid            // Unique token UUID
-rollingActor.combatTurn           // If in combat, its combat turn (Number starting from 0, for the one with highest initiative)
-rollingActor.isTurn               // If in combat, true if it is that actor's turn
-rollingActor.movementTurn         // If in combat, the movement during its last turn
-rollingActor.movementLastSegment  // If in combat, the distance travelled in the last segment (last 2 way points) of its movement during its last turn.
-rollingActor.hasArmor             // If the actor has a suit of armor equipped
-rollingActor.hasArmorLight        // If the armor equipped is light
-rollingActor.hasArmorMedium       // If the armor equipped is medium
-rollingActor.hasArmorHeavy        // If the armor equipped is heavy
-rollingActor.hasShield            // If the actor has a shield equipped
+xxxActor.token.name
+xxActor.uuid                 // the token.actor.uuid
+xxxActor.tokenSize            // token.width x token.height
+xxxActor.tokenElevation       // token.document.elevation
+xxxActor.tokenSenses          // List of token's detection modes
+xxxActor.tokenUuid            // Unique token UUID
+xxxActor.combatTurn           // If in combat, its combat turn (Number starting from 0, for the one with highest initiative)
+xxxActor.isTurn               // If in combat, true if it is that actor's turn
+xxxActor.movementTurn         // If in combat, the movement during its last turn
+xxxActor.movementLastSegment  // If in combat, the distance travelled in the last segment (last 2 way points) of its movement during its last turn.
+xxxActor.hasArmor             // If the actor has a suit of armor equipped
+xxxActor.hasArmorLight        // If the armor equipped is light
+xxxActor.hasArmorMedium       // If the armor equipped is medium
+xxxActor.hasArmorHeavy        // If the armor equipped is heavy
+xxxActor.hasShield            // If the actor has a shield equipped
 ```
 
 #### `effects` and equipment
 ```js
-rollingActor.currencyWeight
-rollingActor.effects                   // List of enabled active effects
-rollingActor.equippedItems.names       // Array of equipped item names
-rollingActor.equippedItems.identifiers // Array of equipped item identifiers
+xxxActor.currencyWeight
+xxxActor.effects                   // List of enabled active effects
+xxxActor.equippedItems.names       // Array of equipped item names
+xxxActor.equippedItems.identifiers // Array of equipped item identifiers
 ```
 
 #### `statuses`
 Includes token statuses like `prone`, `bloodied`, etc.
 ```js
-rollingActor.statuses.prone  // true if the rolling actor is prone
+xxxActor.statuses.prone  // true if the rolling actor is prone
 ```
 
 #### Creature Type
 An Array of data, derived from race or custom type:
 ```js
-rollingActor.creatureType.includes('elemental') || opponentActor.creatureType.includes('green')
+xxxActor.creatureType.includes('elemental') || opponentActor.creatureType.includes('green')
 ```
 
 ### Global or Roll-Specific Context
