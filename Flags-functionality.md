@@ -173,11 +173,6 @@ xyzActor.combatTurn           // If in combat, its combat turn (Number starting 
 xyzActor.isTurn               // If in combat, true if it is that actor's turn
 xyzActor.movementTurn         // If in combat, the movement during its last turn
 xyzActor.movementLastSegment  // If in combat, the distance travelled in the last segment (last 2 way points) of its movement during its last turn.
-xyzActor.hasArmor             // If the actor has a suit of armor equipped
-xyzActor.hasArmorLight        // If the armor equipped is light
-xyzActor.hasArmorMedium       // If the armor equipped is medium
-xyzActor.hasArmorHeavy        // If the armor equipped is heavy
-xyzActor.hasShield            // If the actor has a shield equipped
 ```
 
 #### `effects` and equipment
@@ -186,6 +181,11 @@ xyzActor.currencyWeight
 xyzActor.effects                   // List of enabled active effects
 xyzActor.equippedItems.names       // Array of equipped item names
 xyzActor.equippedItems.identifiers // Array of equipped item identifiers
+xyzActor.hasArmor                  // If the actor has a suit of armor equipped
+xyzActor.hasArmorLight             // If the armor equipped is light
+xyzActor.hasArmorMedium            // If the armor equipped is medium
+xyzActor.hasArmorHeavy             // If the armor equipped is heavy
+xyzActor.hasShield                 // If the actor has a shield equipped
 ```
 
 #### `statuses`
