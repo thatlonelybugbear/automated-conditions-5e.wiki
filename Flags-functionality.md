@@ -93,7 +93,7 @@ Replace `MODE` with one of the following:
    - Or include `set=XXX` in the effect value to **set** the DC to the specified value (number or dice roll).
 - `criticalThreshold` - Alters the threshold for critical on d20 attack rolls.
    - `threshold=(opponentActor.creatureType.includes('dragon') ? -2 : -1)` which, when the opponent is a Dragon, will reduce the critical threshold by `2`, otherwise it is reduced by 1. If you increase the critical threshold to more than 20, you won't be able to crit :wink:
-   - You can also use dice rolls, `threshold='1d4'` will add the result to the critical threhold
+   - You can also use dice rolls, `threshold=1d4` will add the result to the critical threhold
    - Or include `set=XXX` in the effect value to **set** the critical threshold to the specified value (number or dice roll).
 
 > 💡 For `criticalThreshold`, `modifyAC` and `modifyDC` flags, you can use `set=` instead of the normal `threshold` or `bonus`, to **set** the value provided, instead of adding or subtracting from the actor values.
