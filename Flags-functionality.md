@@ -78,9 +78,9 @@ Replace `MODE` with one of the following:
       - `#` or `opponentActor` - e.g., `##attributes.spell.dc` or `opponentActor.concentration.effects.size`
       - `auraActor` - e.g., `auraActor.attributes.ac.value` for any aura related ones.
 - `modifier`:
-   - Adds `max` or `min` modfiers to **d20 rolls**: `modifier=rollingActor.attributes.hp.pct > 50 ? 'min15' : 'max10'` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
+   - Adds `max` or `min` modfiers to **d20 rolls**: `modifier=(rollingActor.attributes.hp.pct > 50 ? min15 : max10)` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
    - Adds [Foundry roll modifiers](https://foundryvtt.com/article/dice-modifiers/) to **damage rolls**.
-      - Use `modifier='adv'` for damage _advantage_ and `modifier='dis'` for _disadvantage_.
+      - Use `modifier=adv` for damage _advantage_ and `modifier=dis` for _disadvantage_.
 - Special case `modifyAC` - Adds a numeric or calculated bonus to the AC of actors.
    - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC.
    - Or include `set=XXX` in the effect value to **set** the AC to the specified value (number or dice roll).
