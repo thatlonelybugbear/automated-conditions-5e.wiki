@@ -92,7 +92,7 @@ Replace `MODE` with one of the following:
    - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC.
    - Or include `set=XXX` in the effect value to **set** the DC to the specified value (number or dice roll).
 - `criticalThreshold` - Alters the threshold for critical on d20 attack rolls.
-   - `threshold=opponentActor.creatureType.includes('dragon') ? -2 : -1` which, when the opponent is a Dragon, will reduce the critical threshold by `2`, otherwise it is reduced by 1. If you increase the critical threshold to more than 20, you won't be able to crit :wink:
+   - `threshold=(opponentActor.creatureType.includes('dragon') ? -2 : -1)` which, when the opponent is a Dragon, will reduce the critical threshold by `2`, otherwise it is reduced by 1. If you increase the critical threshold to more than 20, you won't be able to crit :wink:
    - You can also use dice rolls, `threshold='1d4'` will add the result to the critical threhold
    - Or include `set=XXX` in the effect value to **set** the critical threshold to the specified value (number or dice roll).
 
