@@ -57,13 +57,13 @@ value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
 ```
 key: flags.automated-conditions-5e.damage.bonus
 
-value: bonus='2d6'; hasAttack && combat.round === 1 && rollingActor.combatTurn < opponentActor.combatTurn
+value: bonus=2d6; hasAttack && combat.round === 1 && rollingActor.combatTurn < opponentActor.combatTurn
 ```
 ## Charger (incomplete)
 ```
 key: flags.automated-conditions-5e.damage.bonus
 
-value: bonus='1d8'; actionType.mwak && movementLastSegment >= 10
+value: bonus=1d8; actionType.mwak && movementLastSegment >= 10
 ```
 ## Cloak of Flies
 Needs two active effects
@@ -100,7 +100,7 @@ value: riderStatuses.poisoned
 ```
 key: flags.automated-conditions-5e.grants.damage.bonus
 
-value: bonus='1d6[force]'; effectOriginTokenId === tokenId && hasAttack;
+value: bonus=1d6[force]; effectOriginTokenId === tokenId && hasAttack;
 
 setup: Activity applies an Active Effect on a target, then the source actor can get a bonus to damage rolls against their mark!
 ```
