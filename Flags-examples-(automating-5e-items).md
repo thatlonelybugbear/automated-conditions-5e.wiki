@@ -33,7 +33,7 @@ value: combat.round === 1 && rollingActor.combatTurn < opponentActor.combatTurn
 ```
 key: flags.automated-conditions-5e.aura.save.bonus
 
-value: bonus=auraActor.abilities.cha.mod; radius=(auraActor.details.level < 18 ? 10) : 30; allies; singleAura; includeSelf
+value: bonus=auraActor.abilities.cha.mod; radius=(auraActor.details.level < 18 ? 10 : 30); allies; singleAura; includeSelf
 ```
 ## Blood Frenzy
 ```
