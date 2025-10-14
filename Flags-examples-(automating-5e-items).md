@@ -33,7 +33,7 @@ value: combat.round === 1 && rollingActor.combatTurn < opponentActor.combatTurn
 ```
 key: flags.automated-conditions-5e.aura.save.bonus
 
-value: bonus=auraActor.abilities.cha.mod; radius=auraActor.details.level < 18 ? 10 : 30; allies; singleAura; includeSelf
+value: bonus=auraActor.abilities.cha.mod; radius=(auraActor.details.level < 18 ? 10) : 30; allies; singleAura; includeSelf
 ```
 ## Blood Frenzy
 ```
@@ -114,7 +114,7 @@ value: mgc
 ```
 key: flags.automated-conditions-5e.attack.advantage
 
-value: checkNearby(opponentId, 'different', 5, {count:distance <= 5 ? 2 : 1}) 
+value: checkNearby(opponentId, 'different', 5, {count:(distance <= 5 ? 2 : 1)}) 
 ```
 ## Potent Spellcasting
 ```
