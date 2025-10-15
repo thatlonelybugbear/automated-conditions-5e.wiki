@@ -190,7 +190,7 @@ xyzActor.hasArmorMedium            // If the armor equipped is medium
 xyzActor.hasArmorHeavy             // If the armor equipped is heavy
 xyzActor.hasShield                 // If the actor has a shield equipped
 xyzActor.items                     // Array of items (not the actual document)
-xyzActor.levelCr                   // Returns the level or the CR of the actor
+xyzActor.level                     // Returns the level or the CR of the actor
 ```
 
 #### `statuses`
