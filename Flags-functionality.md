@@ -64,9 +64,12 @@ Replace `ACTIONTYPE` with a roll type to affect:
 
 Replace `MODE` with one of the following:
 
-- `advantage` - Grants advantage  
-- `disadvantage` - Imposes disadvantage  
-- `critical` - Forces a critical success  
+- `advantage` - Grants advantage
+- `noAdvantage` - Suppresses advantage
+- `disadvantage` - Imposes disadvantage
+- `noDisadvantage` - Suppresses disadvantage
+- `critical` - Forces a critical success
+- `noCritical` - Suppresses criticals
 - `fumble` - Forces a critical failure  
 - `success` - Treats the roll as a success  
 - `fail` - Treats the roll as a failure  
@@ -134,7 +137,7 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 
 >`usesCount=Scene.9gP78CMgo7ZmATt2.Token.B7sWVuLXxDn5v3gS.Actor.sa8PesDM1sZviqJ6.Item.42AGHJQzJZfUYxF9, 2`
 
->`bonus='1d6[force]'; once; itemLimited; opponentActor.attributes.hp.pct < 50 && opponentActor.statuses.prone`
+>`bonus=1d6[force]; once; itemLimited; opponentActor.attributes.hp.pct < 50 && opponentActor.statuses.prone`
 
 #### Actor Roles in the Sandbox
 
@@ -186,6 +189,8 @@ xyzActor.hasArmorLight             // If the armor equipped is light
 xyzActor.hasArmorMedium            // If the armor equipped is medium
 xyzActor.hasArmorHeavy             // If the armor equipped is heavy
 xyzActor.hasShield                 // If the actor has a shield equipped
+xyzActor.items                     // Array of items (not the actual document)
+xyzActor.levelCr                   // Returns the level or the CR of the actor
 ```
 
 #### `statuses`
