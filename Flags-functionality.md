@@ -127,15 +127,22 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 | `usesCount`            | Will limit the effect to the number of uses provided |
 | `usesCount=origin`     | For actor owned items, uses from the item or activity origin of the effect will be consumed |
 | `usesCount=UUID`       | For actor owned items, uses from the item or activity retrivable by the UUID will be consumed |
-| `usesCount=_, Number`  | If a comma separated Number is added, multiple uses will be consumed if available | 
+| `usesCount=Item.ID.Activity.ID`| `ID` can be either an `id`, `identifier` or `name`. The `Activity.ID` part is optional. If added, the uses from that activity will be consumed, otherwise from the relevant Item. |
+| `usesCount=_, Number`  | If a comma separated Number is added, multiple uses will be consumed if available |
 
 > When using `once` or `usesCount` and the uses are depleted, the effect will either be disabled or deleted, based on it being a transfer effect or not.
 
 > When using comma separated Number in usesCount, the item or activity will need to have at least that Number of available uses for the effect to apply
 
+> 💡 When using comma separated Number in usesCount, a negative value will recover uses!
+
 > Examples:
 
 >`usesCount=Scene.9gP78CMgo7ZmATt2.Token.B7sWVuLXxDn5v3gS.Actor.sa8PesDM1sZviqJ6.Item.42AGHJQzJZfUYxF9, 2`
+
+> `usesCount=Item.Longsword.Activity.attack, 2` will consume two uses of the activity with the `attack` identifier from the first item that is named Longsword on the Actor that has the effect applied.
+
+> `usesCount=Item.Longsword, Ablaze` will consume one use from an item named `Longsword, Ablaze`
 
 >`bonus=1d6[force]; once; itemLimited; opponentActor.attributes.hp.pct < 50 && opponentActor.statuses.prone`
 
