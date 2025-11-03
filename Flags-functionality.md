@@ -129,7 +129,7 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 | `usesCount=UUID`       | For actor owned items, uses from the item or activity retrivable by the UUID will be consumed |
 | `usesCount=Item.ID.Activity.ID`| `ID` can be either an `id`, `identifier` or `name`. The `Activity.ID` part is optional. If added, the uses from that activity will be consumed, otherwise from the relevant Item. |
 | `usesCount=_, Number`  | If a comma separated Number is added, multiple uses will be consumed if available |
-| `usesCount=ActorAttr, Number   | Use consumable resources on the Actor instead of item/activity uses |
+| `usesCount=ActorAttr, Number`   | Use consumable resources on the Actor instead of item/activity uses |
 
 > ActorAttr can be `hp`, `hpmax`, `hptemp`, `hd`, `hdlargest`, `hdsmallest`, `abilityXYZ` (like `str`), `senseXYZ` (like `darkvision`), `currency` (like `gp`), `spellXYZ` (like `pact` or `spell3`), `movementXYZ` (like `walk`), `exhaustion`, `inspiration`, `resources` (like `primary`, `legact` etc).
 
