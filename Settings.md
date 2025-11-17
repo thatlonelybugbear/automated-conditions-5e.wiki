@@ -19,7 +19,7 @@
 * `Ranged nearby foes`: Hostiles adjacent to attacker impose disadvantage on ranged attacks.
 * Special item or features:
   * `Crossbow Expert` (Ignores Nearby Foe disadvantage). To use add on the Actor, either:
-    * AE with a `flags.automated-conditions-5e.crossbowExpert| Override | 1` or
+    * AE with a `flags.automated-conditions-5e.crossbowExpert | Override | 1` or
     * Item named Crossbow Expert
   * `Sharpshooter` flag (Ignore Long Range disadvantage). To use add on the Actor, either:
     * AE with a `flags.automated-conditions-5e.sharpShooter | Override | 1` or
