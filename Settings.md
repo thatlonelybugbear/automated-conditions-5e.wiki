@@ -11,17 +11,19 @@
 - Imposes disadvantage on Stealth checks when the relevant property of the Armor is selected.
   - From dnd5e v3.1.2 onwards, any Equipment type Item can impose stealth disadvantage too, not only suits of armor.
 
-## Range automation (default off)
-- Attacking with a ranged weapon at long range imposes disadvantage on the roll (Long Range).
-- Attacking with a ranged weapon, when an enemy is adjacent, imposes disadvantage on the roll (Nearby Foe).
-- Added a separate setting for Nearby Foe (default off).
-- Attacking with a ranged weapon at a distance longer than the long range, imposes a fail on the roll (Out of Range).
-  - `Crossbow Expert` (Ignores Nearby Foe disadvantage). To use add on the Actor, either:
-    - AE with a `flags.automated-conditions-5e.crossbowExpert| Override | 1` or
-    - Item named Crossbow Expert
-  - `Sharpshooter` flag (Ignore Long Range disadvantage). To use add on the Actor, either:
-    - AE with a `flags.automated-conditions-5e.sharpShooter | Override | 1` or
-    - Item named Sharpshooter
+## Automate range checks (default none selected)
+* `Melee diagonal reach`: All adjacent squares count as within reach no matter the diagonal rules.
+* `Melee out of range`: Melee attacks further than weapon reach fail.
+* `Ranged long disadvantage`: Ranged attacks beyond short range but within long range have disadvantage.
+* `Ranged out of range`: Ranged attacks beyond long range fail.
+* `Ranged nearby foes`: Hostiles adjacent to attacker impose disadvantage on ranged attacks.
+* Special item or features:
+  * `Crossbow Expert` (Ignores Nearby Foe disadvantage). To use add on the Actor, either:
+    * AE with a `flags.automated-conditions-5e.crossbowExpert| Override | 1` or
+    * Item named Crossbow Expert
+  * `Sharpshooter` flag (Ignore Long Range disadvantage). To use add on the Actor, either:
+    * AE with a `flags.automated-conditions-5e.sharpShooter | Override | 1` or
+    * Item named Sharpshooter
 
 ## Show AC5e tooltips for both Roll Dialog and Chat messages or any combination of these (default both).
 
