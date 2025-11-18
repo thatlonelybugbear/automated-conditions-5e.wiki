@@ -9,7 +9,7 @@ You can enable or disable the Automate D&D5e statuses setting, at the very top.
 <img width="533" height="98" alt="image" src="https://github.com/user-attachments/assets/4ea6e298-e88f-41bb-b779-dfaa6cbc6a56" />
 
 ### CPR 
-For CPR, you find the relevant setting in Game Mechanic Options, second from the top:
+For CPR, you can find the relevant setting in Game Mechanic Options, second from the top:
 
 <img width="779" height="75" alt="image" src="https://github.com/user-attachments/assets/6b8a3ef7-25b5-4c3a-84f2-8ef7c7a75566" />
 
