@@ -159,6 +159,7 @@ Depending on the type of roll, actors are categorized like this:
 
 - **`effectActor`** - the actor that has the effect applied on.
   - Depending on the type of roll, this can be equal to `rollingActor` (attack, damage, use hooks), or `opponentActor` (checks, saves)
+- **`nonEffectActor` - the actor that isn't the `effectActor` 😅 
 - **`rollingActor`** – the actor performing the roll.
 - **`opponentActor`** – the opposing actor (if any). For example:
   - During an **attack**, this is the target of the attack.
