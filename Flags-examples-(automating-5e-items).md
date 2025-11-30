@@ -10,6 +10,7 @@
 - [Danger Sense](#danger-sense)
 - [Disciple of Life](#disciple-of-life)
 - [Dwarven Resilience](#dwarven-resilience)
+- [Great Weapon Fighting](#great-weapon-fighting)
 - [Hunter's Mark](#hunters-mark)
 - [Magic Resistance](#magic-resistance)
 - [Pack Tactics](#pack-tactics)
@@ -95,6 +96,12 @@ value: bonus=2 + castingLevel; isSpell && defaultDamageType.healing
 key: flags.automated-conditions-5e.save.advantage
 
 value: riderStatuses.poisoned
+```
+## Great Weapon Fighting
+```
+key: flags.automated-conditions-5e.damage.modifier
+
+value: modifier=rr<3;twoHanded
 ```
 ## Hunter's Mark
 ```
