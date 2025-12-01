@@ -101,7 +101,7 @@ value: riderStatuses.poisoned
 ```
 key: flags.automated-conditions-5e.damage.modifier
 
-value: modifier=rr<3;twoHanded
+value: modifier=min3;twoHanded && mwak
 ```
 ## Hunter's Mark
 ```
