@@ -11,6 +11,7 @@
 - [Disciple of Life](#disciple-of-life)
 - [Dwarven Resilience](#dwarven-resilience)
 - [Great Weapon Fighting](#great-weapon-fighting)
+- [Healer feat](#healer-feat)
 - [Hunter's Mark](#hunters-mark)
 - [Magic Resistance](#magic-resistance)
 - [Pack Tactics](#pack-tactics)
@@ -102,6 +103,12 @@ value: riderStatuses.poisoned
 key: flags.automated-conditions-5e.damage.modifier
 
 value: modifier=min3;twoHanded && mwak
+```
+## Healer feat
+```
+key: flags.automated-conditions-5e.damage.modifier
+
+value: modifier=r1;healing && isSpell
 ```
 ## Hunter's Mark
 ```
