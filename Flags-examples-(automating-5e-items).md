@@ -23,7 +23,7 @@
   - [Aura of Save Disadvantage](#aura-of-save-disadvantage)
 <hr>
 
-> 💡 The active effect's change mode doesn't matter currently. Recommendation, use Override.
+> 💡 The active effect's change mode doesn't matter currently. Recommendation, use Custom or Override.
 
 ## Assassinate
 ```
