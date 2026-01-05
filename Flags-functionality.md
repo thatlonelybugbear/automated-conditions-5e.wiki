@@ -127,7 +127,7 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 |------------------------|-------------|
 | `itemLimited`          | Will limit the effect to rolls of the source item |
 | `once`                 | Will apply the effect once |
-| `usesCount`            | Will limit the effect to the number of uses provided |
+| `usesCount=Number`     | Will limit the effect to the number of uses provided |
 | `usesCount=origin`     | For actor owned items, uses from the item or activity origin of the effect will be consumed |
 | `usesCount=UUID`       | For actor owned items, uses from the item or activity retrivable by the UUID will be consumed |
 | `usesCount=Item.ID.Activity.ID`| `ID` can be either an `id`, `identifier` or `name`. The `Activity.ID` part is optional. If added, the uses from that activity will be consumed, otherwise from the relevant Item. |
