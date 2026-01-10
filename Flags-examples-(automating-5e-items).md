@@ -12,7 +12,7 @@
 - [Dwarven Resilience](#dwarven-resilience)
 - [Great Weapon Fighting](#great-weapon-fighting)
 - [Healer feat](#healer-feat)
-- [Hexblade's Curse](#hexblade-curse)
+- [Hexblade's Curse](#hexblades-curse)
 - [Hunter's Mark](#hunters-mark)
 - [Magic Resistance](#magic-resistance)
 - [Pack Tactics](#pack-tactics)
