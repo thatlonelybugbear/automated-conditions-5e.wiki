@@ -12,6 +12,7 @@
 - [Dwarven Resilience](#dwarven-resilience)
 - [Great Weapon Fighting](#great-weapon-fighting)
 - [Healer feat](#healer-feat)
+- [Hexblade's Curse](#hexblade-curse)
 - [Hunter's Mark](#hunters-mark)
 - [Magic Resistance](#magic-resistance)
 - [Pack Tactics](#pack-tactics)
@@ -109,6 +110,14 @@ value: modifier=min3;twoHanded && mwak
 key: flags.automated-conditions-5e.damage.modifier
 
 value: modifier=r1;healing && isSpell
+```
+## Hexblade's Curse
+```
+key: flags.automated-conditions-5e.grants.attack.criticalThreshold
+value: set=19; effectOriginTokenId === tokenId
+
+key: flags.automated-conditions-5e.grants.damage.bonus
+value: bonus=rollingActor.attributes.prof; effectOriginTokenId === tokenId;
 ```
 ## Hunter's Mark
 ```
