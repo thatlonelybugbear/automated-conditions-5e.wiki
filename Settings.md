@@ -39,6 +39,9 @@ When 0 or more than 1 targets are selected, AC5e will not be able by default to 
 - `Cancel roll silently`: Will cancel the incoming Roll or Item use! (Use with caution).
 - `Cancel roll with warning`: Will cancel the incoming Roll or Item use and display a warning!
 
+## Show tokenless actor warning (default enabled)
+A Boolean world setting to show a warning when rolling from a token-less actor (rolling from sidebar actors is not yet fully supported).
+
 ## For D&D5e v3.1+
 Conditions affecting concentration saving throws.
 - Exhaustion 3-5 applies disadvantage.
