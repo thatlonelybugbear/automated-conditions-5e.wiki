@@ -83,8 +83,6 @@ value: ability.cha && !skill.itm
 key: flags.automated-conditions-5e.check.advantage
 
 value: ability.cha && skill.itm
-
-// For v13.5250.5 and higher, you can add multiple entries which would target the same actiontype, like "check" in this case, in one Active Effect
 ```
 ## Danger Sense
 ```
