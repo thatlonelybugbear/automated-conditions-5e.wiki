@@ -20,7 +20,6 @@ Applies to version: `13.5250.5`
 - [Pack Tactics](#pack-tactics)
 - [Potent Spellcasting](#potent-spellcasting)
 - [Protection from Evil and Good](#protection-from-evil-and-good)
-- [Savage Attacker '24](#savage-attacker-2024)
 - [Sure Footed](#sure-footed)
 - [Thrown Weapon Fighting Style](#thrown-weapon-fighting-style)
 - [Random Examples of Functionality](#random-examples-of-functionality)
@@ -154,12 +153,6 @@ value: bonus=rollingActor.abilities.wis.mod; item.sourceClass === 'cleric' && is
 key: flags.automated-conditions-5e.grants.attack.disadvantage
 
 value: ['aberration', 'celestial', 'elemental', 'fey', 'fiend', 'undead'].some(type => rollingActor.creatureType.includes(type));
-```
-## Savage Attacker 2024
-```
-key: flags.automated-conditions-5e.damage.advantage
-
-value: optin; oncePerTurn; weapon
 ```
 ## Sure Footed
 ```
