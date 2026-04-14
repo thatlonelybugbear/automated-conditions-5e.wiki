@@ -24,7 +24,7 @@ Applies to version: `13.5250.18`
 - [Thrown Weapon Fighting Style](#thrown-weapon-fighting-style)
 - [Random Examples of Functionality](#random-examples-of-functionality)
   - [Aura of Save Disadvantage](#aura-of-save-disadvantage)
-- [New Syntax Examples](#new-syntax-examples)
+- [New Syntax Examples (v13.5250.5+)](#new-syntax-examples-v1352505)
 - [Enforced Roll Mode](#enforced-roll-mode)
 - [Modified Save DC](#modified-save-dc)
 <hr>
