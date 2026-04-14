@@ -209,11 +209,11 @@ key: flags.automated-conditions-5e.damage.extraDice
 value: bonus=^2; addTo=fire;
 ```
 
-### Crit-only extra dice multiplier that scales with the base dice term
+### Crit-only extra dice multiplier that scales with the base dice term and doesn't double up the extra dice
 ```
 key: flags.automated-conditions-5e.damage.extraDice
 
-value: criticalStatic; bonus=x2;
+value: bonus=x2; isCritical; criticalStatic;
 ```
 
 ### Localized critical on damage
