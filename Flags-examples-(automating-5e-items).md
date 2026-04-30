@@ -24,7 +24,7 @@ Applies to version: `13.5250.18`
 - [Thrown Weapon Fighting Style](#thrown-weapon-fighting-style)
 - [Random Examples of Functionality](#random-examples-of-functionality)
   - [Aura of Save Disadvantage](#aura-of-save-disadvantage)
-- [New Syntax Examples (v13.5250.5+)](#new-syntax-examples-v1352505)
+- [New Syntax Examples](#new-syntax-examples)
 - [Enforced Roll Mode](#enforced-roll-mode)
 - [Modified Save DC](#modified-save-dc)
 <hr>
@@ -74,14 +74,14 @@ key: flags.automated-conditions-5e.damage.bonus
 value: bonus=1d8; actionType.mwak && movementLastSegment >= 10
 ```
 ## Cloak of Flies
-Needs two entries in the active effect
+Needs two active effects
 ```
-=== Change 1 ===
+=== Effect 1 ===
 key: flags.automated-conditions-5e.check.disadvantage
 
 value: ability.cha && !skill.itm
 
-=== Change 2 ===
+=== Effect 2 ===
 key: flags.automated-conditions-5e.check.advantage
 
 value: ability.cha && skill.itm
@@ -202,6 +202,32 @@ key: flags.automated-conditions-5e.damage.bonus
 value: bonus=2d6[acid]; addTo=fire;
 ```
 
+### Bonus damage with multiple offered types
+```
+key: flags.automated-conditions-5e.damage.bonus
+
+value: bonus=1d4[fire, lightning, thunder];
+```
+
+### Override a base damage part to a single type
+```
+key: flags.automated-conditions-5e.damage.typeOverride
+
+value: set=fire;
+```
+
+### Override a base damage part to a selected type from multiple options
+```
+key: flags.automated-conditions-5e.damage.typeOverride
+
+value: set=fire, lightning, thunder; addTo=fire;
+```
+
+Notes:
+
+- `damage.typeOverride` currently applies to base/native damage rolls only.
+- Synthetic appended bonus damage rolls created by AC5E are not currently targeted by `damage.typeOverride`.
+
 ### Extra dice multiplier on matching damage types
 ```
 key: flags.automated-conditions-5e.damage.extraDice
@@ -209,11 +235,11 @@ key: flags.automated-conditions-5e.damage.extraDice
 value: bonus=^2; addTo=fire;
 ```
 
-### Crit-only extra dice multiplier that scales with the base dice term and doesn't double up the extra dice
+### Crit-only extra dice multiplier that scales with the base dice term
 ```
 key: flags.automated-conditions-5e.damage.extraDice
 
-value: bonus=x2; isCritical; criticalStatic;
+value: criticalStatic; bonus=x2;
 ```
 
 ### Localized critical on damage
