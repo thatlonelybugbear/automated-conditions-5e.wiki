@@ -148,9 +148,7 @@ value: checkNearby(opponentId, 'different', 5, {count:(distance <= 5 ? 2 : 1)})
 ```
 key: flags.automated-conditions-5e.damage.bonus
 
-value: bonus=rollingActor.abilities.wis.mod; item.sourceClass === 'cleric' && isCantrip;  //pre 5.3
-
-value: bonus=rollingActor.abilities.wis.mod; item.classIdentifier === 'cleric' && isCantrip;  //for 5.3.x
+value: bonus=rollingActor.abilities.wis.mod; item.sourceClass === 'cleric' && isCantrip;
 ```
 ## Protection from Evil and Good
 ```
@@ -215,20 +213,21 @@ value: bonus=1d4[fire, lightning, thunder];
 ```
 key: flags.automated-conditions-5e.damage.typeOverride
 
-value: set=fire;
+value: override=fire;
 ```
 
 ### Override a base damage part to a selected type from multiple options
 ```
 key: flags.automated-conditions-5e.damage.typeOverride
 
-value: set=fire, lightning, thunder; addTo=fire;
+value: override=fire, lightning, thunder; addTo=fire;
 ```
 
 Notes:
 
 - `damage.typeOverride` currently applies to base/native damage rolls only.
 - Synthetic appended bonus damage rolls created by AC5E are not currently targeted by `damage.typeOverride`.
+- `set=...` is still supported for backwards compatibility, but `override=...` is the preferred syntax.
 
 ### Extra dice multiplier on matching damage types
 ```
@@ -265,6 +264,14 @@ key: flags.automated-conditions-5e.use.fail
 value: chance=25; rollingActor.effects.some(e => e.name === "Dazed"); description=Reaction disrupted.
 ```
 
+### Actor update instruction
+This example will not respect damage types currently, but showcases the idea of an informational entry that applies an actor update instruction on use, which could be used for things like a monster's reactive damage trait that reduces the attacker's HP when triggered.
+```
+key: flags.automated-conditions-5e.grants.damage.info
+
+value: update=rollingActor.hp,-3d6; name=Heated Body; description=A creature that hits it with a melee attack while within 5 feet of it takes 10 (3d6) fire damage;
+```
+
 ## Enforced Roll Mode
 ### Force advantage from an informational entry
 ```
@@ -294,12 +301,30 @@ key: flags.automated-conditions-5e.save.modifyDC
 value: bonus=2;
 ```
 
+Behavior:
+
+- For save/check activities, AC5E applies the DC change during activity use so the created chat message already shows the resolved DC.
+- This does not create duplicate DC buttons on the chat card. AC5E rewrites the normal save/check button to the final resolved DC.
+
 ### Set save DC to a fixed value when a condition matches
 ```
 key: flags.automated-conditions-5e.save.modifyDC
 
 value: set=17; rollingActor.attributes.hp.pct < 50;
 ```
+
+### Optional save DC increase chosen in the usage dialog
+```
+key: flags.automated-conditions-5e.save.modifyDC
+
+value: bonus=15; optin; isSpell; name=New Effect;
+```
+
+Notes:
+
+- For save/check activities, `optin` `modifyDC` entries are selected in D&D 5e's normal usage dialog.
+- They are not shown again in the later save/check roll configuration dialog.
+- The usage dialog `Cast Spell` button and the final activity-card DC button both show AC5E tooltip attribution for the resolved DC change.
 
 MidiQOL note:
 

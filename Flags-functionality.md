@@ -101,8 +101,9 @@ Replace `MODE` with one of the following:
 - `diceUpgrade` - Upgrades damage dice step (`d6` -> `d8`) by the provided steps.
 - `diceDowngrade` - Downgrades damage dice step (`d8` -> `d6`) by the provided steps.
 - `typeOverride` - Replaces the damage type set of matching base/native damage rolls.
-   - Include `set=fire` to force a single type.
-   - Include `set=fire,lightning,thunder` to offer multiple damage types through D&D 5e's native dropdown.
+   - Include `override=fire` to force a single type.
+   - Include `override=fire,lightning,thunder` to offer multiple damage types through D&D 5e's native dropdown.
+   - `set=...` is still accepted for backwards compatibility.
    - `addTo=...` targeting works the same way as other damage-entry modes.
    - Current limitation: `damage.typeOverride` applies to base/native damage rolls only, not to synthetic appended bonus damage parts.
 - `range` - Adjusts ranged profile values and ranged-penalty behavior.
@@ -130,6 +131,9 @@ Replace `MODE` with one of the following:
 - `modifyDC`: Adds a numeric or calculated bonus to the DC of the rolled action
    - Include `bonus=XXX` in the effect value, following the same logic as a normal bonus to be added or subtracted from the default roll's DC.
    - Or include `set=XXX` in the effect value to **set** the DC to the specified value (number or dice roll).
+   - For `save` and `check` activities, AC5E resolves `modifyDC` during activity use so the created chat message shows the final DC directly.
+   - `optin` `modifyDC` entries for `save` and `check` activities are chosen in D&D 5e's normal usage dialog, not later in the save/check roll configuration dialog.
+   - The resulting activity card keeps a single final save/check DC button rather than creating duplicate alternative DC buttons.
    - With MidiQOL save/check cards, AC5E updates the displayed item-card DC after final resolution.
    - If a shared card represents mixed per-target modified DCs, the shared label is marked as `DC X (*)` and the per-target Midi attribution remains the detailed source of truth.
 - `criticalThreshold` - Alters the threshold for critical on d20 attack rolls.
@@ -191,6 +195,7 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 | `chance=Number`        | Applies only when a d100 roll is greater than or equal to the threshold |
 | `name=Text`            | Custom label for tooltips/dialog opt-in entry |
 | `description=Text`     | Custom opt-in description/reason text |
+| `update=ActorAttr, Delta` | Applies an allowlisted actor update instruction. Delta is the default, and `=` sets an absolute value. Example: `update=opponentActor.hp,-5` or `update=rollingActor.hp,=1` |
 | `oncePerTurn` / `oncePerRound` / `oncePerCombat` | Cadence limits for usage. `cadence=turn|round|combat` aliases are supported. |
 | `noProne` (and similar status keys) | Suppresses a specific status for roll automation while the effect is active. Current stable usage is boolean-style only, for example `true`. Conditional expressions and `optin` handling are reserved for later work. |
 
