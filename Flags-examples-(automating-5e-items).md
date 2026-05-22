@@ -6,6 +6,7 @@ Applies to version: `13.5250.18`
 - [Aura of Protection](#aura-of-protection)
 - [Blood Frenzy](#blood-frenzy)
 - [Bloodied Frenzy](#bloodied-frenzy)
+- [Bloodrage Greataxe](#bloodrage-greataxe)
 - [Bugbear's Surprise Attack](#bugbears-surprise-attack)
 - [Charger (incomplete)](#charger-incomplete)
 - [Cloak of Flies](#cloak-of-flies)
@@ -60,6 +61,14 @@ value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
 key: flags.automated-conditions-5e.save.advantage
 
 value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
+```
+## Bloodrage Greataxe
+```
+key: flags.automated-conditions-5e.attack.bonus
+value: bonus=2; rollingActor.attributes.hp.pct <= 50
+
+key: flags.automated-conditions-5e.damage.bonus
+value: bonus=2; rollingActor.attributes.hp.pct <= 50
 ```
 ## Bugbear's Surprise Attack
 ```
