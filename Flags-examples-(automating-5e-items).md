@@ -65,10 +65,10 @@ value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
 ## Bloodrage Greataxe
 ```
 key: flags.automated-conditions-5e.attack.bonus
-value: bonus=2; rollingActor.attributes.hp.pct <= 50
+value: bonus=2; itemLimited; rollingActor.attributes.hp.pct <= 50;
 
 key: flags.automated-conditions-5e.damage.bonus
-value: bonus=2; rollingActor.attributes.hp.pct <= 50
+value: bonus=2; itemLimited; rollingActor.attributes.hp.pct <= 50;
 ```
 ## Bugbear's Surprise Attack
 ```
