@@ -6,7 +6,6 @@ Applies to version: `13.5250.18`
 - [Aura of Protection](#aura-of-protection)
 - [Blood Frenzy](#blood-frenzy)
 - [Bloodied Frenzy](#bloodied-frenzy)
-- [Bloodrage Greataxe](#bloodrage-greataxe)
 - [Bugbear's Surprise Attack](#bugbears-surprise-attack)
 - [Charger (incomplete)](#charger-incomplete)
 - [Cloak of Flies](#cloak-of-flies)
@@ -44,6 +43,12 @@ key: flags.automated-conditions-5e.aura.save.bonus
 
 value: bonus=auraActor.abilities.cha.mod; radius=(auraActor.details.level < 18 ? 10 : 30); allies; singleAura; includeSelf
 ```
+## Lantern of Revealing
+```
+key: flags.automated-conditions-5e.aura.noInvisible
+
+value: radius=30
+```
 ## Blood Frenzy
 ```
 key: flags.automated-conditions-5e.attack.advantage
@@ -61,14 +66,6 @@ value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
 key: flags.automated-conditions-5e.save.advantage
 
 value: opponentActor.statuses.bloodied || opponentActor.attributes.hp.pct < 50
-```
-## Bloodrage Greataxe
-```
-key: flags.automated-conditions-5e.attack.bonus
-value: bonus=2; itemLimited; rollingActor.attributes.hp.pct <= 50;
-
-key: flags.automated-conditions-5e.damage.bonus
-value: bonus=2; itemLimited; rollingActor.attributes.hp.pct <= 50;
 ```
 ## Bugbear's Surprise Attack
 ```

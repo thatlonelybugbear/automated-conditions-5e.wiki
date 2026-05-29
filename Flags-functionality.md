@@ -16,6 +16,8 @@ Affects **rolls made by the actor** who has an Active effect with this flag.
 
 Short alias is also accepted: `flags.ac5e.ACTIONTYPE.MODE`.
 
+`d20` is a valid ACTIONTYPE for d20 roll families. It covers attack, check (+initiative), save (+concentration/death), but not damage rolls.
+
 ---
 
 ### `flags.automated-conditions-5e.aura.ACTIONTYPE.MODE`
@@ -42,6 +44,22 @@ Affects **rolls made against the actor** (i.e., when the actor is the *target* o
 
 ---
 
+### `flags.automated-conditions-5e.allowEffectApplication`
+
+Controls whether an Active Effect is allowed to be created at application time.
+
+- Evaluated in `preCreateActiveEffect`.
+- If the expression evaluates to `false`, AC5E blocks the effect creation.
+- If it evaluates to `true`, the effect is created normally.
+- On hard evaluation failures, AC5E falls back to system-default behavior (effect creation proceeds).
+
+Current scope notes:
+- This check currently runs only for effect applications that resolve to an origin item context.
+- Activity data is not guaranteed in `preCreateActiveEffect` with current dnd5e payloads and may be `null` in the sandbox.
+- Transfer effects and enchantment-style effects are currently excluded from this gate.
+
+---
+
 ## How to Use
 
 ### Step 1: Choose `ACTIONTYPE`
@@ -50,6 +68,7 @@ Replace `ACTIONTYPE` with a roll type to affect:
 
 #### General Types:
 - `all`
+- `d20`
 - `attack`
 - `check`
 - `damage`
@@ -155,6 +174,8 @@ Replace `MODE` with one of the following:
 
 > 💡 For `criticalThreshold`, `fumbleThreshold`, `modifyAC` and `modifyDC` flags, you can use `set=` instead of the normal `threshold` or `bonus`, to **set** the value provided, instead of adding or subtracting from the actor values.
 
+> 💡 For `modifyAC`, `modifyDC`, `criticalThreshold`, and `fumbleThreshold`, formulas can reference `baseValue` as a stable pre-AC5E baseline for that flag evaluation.
+
 ---
 
 
@@ -190,11 +211,13 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 |                        | The `Number` is optional. If omitted 1 use or relevant value will be consumed by default! |
 | `partialConsume`       | For bounded `usesCount` targets, consume only the remaining available amount instead of failing when the full requested amount would exceed the cap |
 | `optin`                | Shows the flag as an optional checkbox in the relevant roll dialog |
+| `optinScale` / `bonusScale` | Formula tokens for scaled opt-ins. `optinScale` is the selected slider value. `bonusScale` is the resolved scale value (selected slider value when present, otherwise resolved fallback scale). |
 | `addTo=all`            | Targets all damage parts (where supported, e.g. `bonus`, `extraDice`, `diceUpgrade`, `diceDowngrade`, `critical`) |
 | `addTo=fire,cold`      | Targets only matching damage types |
 | `chance=Number`        | Applies only when a d100 roll is greater than or equal to the threshold |
 | `name=Text`            | Custom label for tooltips/dialog opt-in entry |
 | `description=Text`     | Custom opt-in description/reason text |
+| `description=effectDescription` | Uses the Active Effect's own description as the opt-in tooltip text |
 | `update=ActorAttr, Delta` | Applies an allowlisted actor update instruction. Delta is the default, and `=` sets an absolute value. Example: `update=opponentActor.hp,-5` or `update=rollingActor.hp,=1` |
 | `oncePerTurn` / `oncePerRound` / `oncePerCombat` | Cadence limits for usage. `cadence=turn|round|combat` aliases are supported. |
 | `noProne` (and similar status keys) | Suppresses a specific status for roll automation while the effect is active. Current stable usage is boolean-style only, for example `true`. Conditional expressions and `optin` handling are reserved for later work. |
@@ -220,6 +243,10 @@ If multiple same-action-type entries are present on the same effect, AC5e disamb
 > `usesCount=Item.Longsword, Ablaze` will consume one use from an item named `Longsword, Ablaze`
 
 >`bonus=1d6[force]; once; itemLimited; opponentActor.attributes.hp.pct < 50 && opponentActor.statuses.prone`
+
+> `bonus=(optinScale)d6[fire]; usesCount=hp,{min:2,max:8,step:2}; optin` uses the selected slider value directly.
+
+> `bonus=(bonusScale)d6[fire]; usesCount=hp,{min:2,max:8,step:2}; optin` uses the resolved scale value token.
 
 #### Actor Roles in the Sandbox
 
@@ -350,7 +377,7 @@ If the roll involves a specific action or item, you'll also have access to:
 - `activity.name`
 - `activity.activation.type` — e.g., `action`, `bonus`, `reaction`
 - `activity.actionType` — e.g., `mwak`, `rsak`, `save`
-- `activity.type` — item type (e.g., `spell`, `feat`)
+- `activity.type` — activity type (e.g., `attack`, `check`, `save`, `use` etc.)
 - `activity.damageTypes` — array of damage types involved
 
 ### `item`
@@ -364,6 +391,29 @@ If the roll involves a specific action or item, you'll also have access to:
 All these are accessible directly as paths. For example:
 ```text
 (itemProperties.mgc && itemProperties.fin) || (itemName.Claw && damageTypes.poison)   // true if either an the roll involves a magical finesse weapon, or one named Claw and dealing poison damage
+```
+
+### Effect Origin Data (`originItem` / `originActivity`)
+
+AC5E also exposes origin-side item/activity data for cases where the currently rolled `item` is different from the effect's source context.
+
+- `originItem` - roll-data style object for the effect origin item
+- `originActivity` - roll-data style object for the effect origin activity
+- `originItemType` - origin item's type key
+- `originItemProperties` - origin item properties map, same style as `itemProperties`
+
+Example checks:
+
+```text
+originItemType === 'weapon' && originItemProperties.mgc
+```
+
+```text
+originActivity.hasAttack && damageTypes.fire
+```
+
+```text
+itemLimited && originItem.hasLimitedUses
 ```
 
 ### Damage Types
