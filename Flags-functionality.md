@@ -413,7 +413,7 @@ originActivity.hasAttack && damageTypes.fire
 ```
 
 ```text
-itemLimited && originItem.hasLimitedUses
+originItem.hasLimitedUses
 ```
 
 ### Damage Types
