@@ -170,8 +170,9 @@ key: flags.automated-conditions-5e.save.advantage
 Either - value: riderStatuses.prone && ['dex', 'str'].some(a=>ability[a]);
 Or - value: riderStatuses.prone && ['dex', 'str'].includes(options.ability);
 ```
-## Thrown Weapon Fighting Style by @Michael 
+## Thrown Weapon Fighting Style 
 ```
+//by @Michael
 key: flags.automated-conditions-5e.damage.bonus
 
 value: bonus=2; activity.attackMode.includes('thrown');
