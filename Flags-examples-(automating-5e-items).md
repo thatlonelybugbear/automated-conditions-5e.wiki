@@ -22,6 +22,7 @@ Applies to version: `13.5250.18`
 - [Protection from Evil and Good](#protection-from-evil-and-good)
 - [Sure Footed](#sure-footed)
 - [Thrown Weapon Fighting Style](#thrown-weapon-fighting-style)
+- [Wraps of Unarmed Prowess +2](#wraps-of-unarmed-process-2)
 - [Random Examples of Functionality](#random-examples-of-functionality)
   - [Aura of Save Disadvantage](#aura-of-save-disadvantage)
 - [New Syntax Examples](#new-syntax-examples)
@@ -174,6 +175,14 @@ Or - value: riderStatuses.prone && ['dex', 'str'].includes(options.ability);
 key: flags.automated-conditions-5e.damage.bonus
 
 value: bonus=2; activity.attackMode.includes('thrown');
+```
+## Wraps of Unarmed Prowess +2
+```
+key: flags.automated-conditions-5e.attack.bonus
+value: bonus=3; unarmed;
+//and
+key: flags.automated-conditions-5e.damage.bonus
+value: bonus=3; unarmed;
 ```
 ## Random Examples of Functionality
 ### Aura of save disadvantage
