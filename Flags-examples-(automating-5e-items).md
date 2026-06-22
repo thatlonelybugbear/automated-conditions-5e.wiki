@@ -22,7 +22,7 @@ Applies to version: `13.5250.18`
 - [Protection from Evil and Good](#protection-from-evil-and-good)
 - [Sure Footed](#sure-footed)
 - [Thrown Weapon Fighting Style](#thrown-weapon-fighting-style)
-- [Wraps of Unarmed Prowess +2](#wraps-of-unarmed-process-2)
+- [Wraps of Unarmed Prowess +2](#wraps-of-unarmed-prowess-2)
 - [Random Examples of Functionality](#random-examples-of-functionality)
   - [Aura of Save Disadvantage](#aura-of-save-disadvantage)
 - [New Syntax Examples](#new-syntax-examples)
