@@ -93,7 +93,7 @@ Replace `MODE` with one of the following:
 - `disadvantage` - Imposes disadvantage
 - `noDisadvantage` - Suppresses disadvantage
 - `critical` - Forces a critical success
-  - For damage flags, `addTo=<damageType>` can localize critical application to matching damage parts.
+  - For damage flags, `addTo=types(<damageType>)` can localize critical application to matching damage parts.
 - `noCritical` - Suppresses criticals
 - `fumble` - Forces a critical failure  
 - `success` - Treats the roll as a success  
@@ -212,8 +212,10 @@ rollingActor.abilities.cha.mod >= 4 &&  opponentActor.attributes.hp.pct < 50 && 
 | `partialConsume`       | For bounded `usesCount` targets, consume only the remaining available amount instead of failing when the full requested amount would exceed the cap |
 | `optin`                | Shows the flag as an optional checkbox in the relevant roll dialog |
 | `optinScale` / `bonusScale` | Formula tokens for scaled opt-ins. `optinScale` is the selected slider value. `bonusScale` is the resolved scale value (selected slider value when present, otherwise resolved fallback scale). |
-| `addTo=all`            | Targets all damage parts (where supported, e.g. `bonus`, `extraDice`, `diceUpgrade`, `diceDowngrade`, `critical`) |
-| `addTo=fire,cold`      | Targets only matching damage types |
+| `addTo=all or base`            | Targets all damage parts (where supported, e.g. `bonus`, `extraDice`, `diceUpgrade`, `diceDowngrade`, `critical`) or only the base damage part |
+| `addTo=types(fire,cold)`      | Targets only matching damage types |
+| `addTo=!types(fire,cold)`      | Targets only non-matching damage types |
+| `addTo=all,types(force,psychic) | |
 | `chance=Number`        | Applies only when a d100 roll is greater than or equal to the threshold |
 | `name=Text`            | Custom label for tooltips/dialog opt-in entry |
 | `description=Text`     | Custom opt-in description/reason text |
