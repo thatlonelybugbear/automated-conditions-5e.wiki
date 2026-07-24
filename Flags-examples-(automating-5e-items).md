@@ -205,7 +205,7 @@ value: bonus=2; optin; oncePerTurn; name=Precise Strike; description=Add +2 to t
 ```
 key: flags.automated-conditions-5e.damage.bonus
 
-value: bonus=2d6[acid]; addTo=fire;
+value: bonus=2d6[acid]; addTo=types(fire);
 ```
 
 ### Bonus damage with multiple offered types
@@ -226,7 +226,7 @@ value: override=fire;
 ```
 key: flags.automated-conditions-5e.damage.typeOverride
 
-value: override=fire, lightning, thunder; addTo=fire;
+value: override=fire, lightning, thunder; addTo=types(fire);
 ```
 
 Notes:
@@ -239,7 +239,7 @@ Notes:
 ```
 key: flags.automated-conditions-5e.damage.extraDice
 
-value: bonus=^2; addTo=fire;
+value: bonus=^2; addTo=types(fire);
 ```
 
 ### Crit-only extra dice multiplier that scales with the base dice term
@@ -253,7 +253,7 @@ value: criticalStatic; bonus=x2;
 ```
 key: flags.automated-conditions-5e.damage.critical
 
-value: optin; addTo=fire; name=Critical Fire;
+value: optin; addTo=types(fire); name=Critical Fire;
 ```
 
 ### Finishing blow death-fail pressure with partial capped consume
