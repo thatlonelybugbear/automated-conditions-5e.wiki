@@ -177,7 +177,8 @@ key: flags.automated-conditions-5e.damage.bonus
 
 value: bonus=2; activity.attackMode.includes('thrown');
 ```
-## True Strike 2024
+## True Strike 2024 
+_v14.533.12+_
 Use these three Active Effect changes on an automated True Strike effect. Selecting the attack opt-in uses the activity's spellcasting ability, or the actor's primary spellcasting ability when the activity does not provide one. The damage bonus then applies automatically, while the damage-type choice remains optional.
 
 ```
@@ -197,6 +198,7 @@ key: flags.automated-conditions-5e.damage.bonus
 value: bonus=(rollingActor.details.level >= 17 ? 3 : (rollingActor.details.level >= 11 ? 2 : 1))d6[radiant]; optinSelected['true-strike-0'] && rollingActor.details.level >= 5
 ```
 ## Venomous Strike
+_v14.533.13+_
 Use this with an opted-in Sneak Attack bonus. Selecting Venomous Strike moves only the selected Sneak Attack dice into a poison synthetic damage part and upgrades those dice from d6 to d8.
 
 ```
