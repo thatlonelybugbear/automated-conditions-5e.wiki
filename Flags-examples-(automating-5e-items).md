@@ -11,6 +11,7 @@ Applies to version: `13.5250.18`
 - [Cloak of Flies](#cloak-of-flies)
 - [Danger Sense](#danger-sense)
 - [Disciple of Life](#disciple-of-life)
+- [Divine Fury](#divine-fury)
 - [Dwarven Resilience](#dwarven-resilience)
 - [Great Weapon Fighting](#great-weapon-fighting)
 - [Healer feat](#healer-feat)
@@ -105,6 +106,12 @@ value: ability.dex && !rollingActor.statuses.incapacitated
 key: flags.automated-conditions-5e.damage.bonus
 
 value: bonus=2 + castingLevel; isSpell && defaultDamageType.healing
+```
+## Divine Fury
+```
+key: flags.automated-conditions-5e.damage.bonus
+
+value: bonus=1d6 + floor(@classes.barbarian.levels / 2)[necrotic, radiant]; oncePerTurn; isTurn && (unarmed || weapon)
 ```
 ## Dwarven Resilience
 ```
