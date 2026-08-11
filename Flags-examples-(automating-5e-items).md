@@ -105,7 +105,8 @@ value: ability.dex && !rollingActor.statuses.incapacitated
 ```
 key: flags.automated-conditions-5e.damage.bonus
 
-value: bonus=2 + castingLevel; isSpell && defaultDamageType.healing
+value: bonus=2 + castingLevel; isSpell && defaultDamageType.healing //pre v14.533.11
+value: bonus=2 + castingLevel; isHeal && isSpell && defaultDamageType.healing //v14.533.11+
 ```
 ## Divine Fury
 ```
@@ -129,7 +130,8 @@ value: modifier=min3;twoHanded && mwak
 ```
 key: flags.automated-conditions-5e.damage.modifier
 
-value: modifier=r1;healing && isSpell
+value: modifier=r1;healing && isSpell //pre v14.533.11
+value: modifier=r1;isHeal && healing && isSpell //v14.533.11+
 ```
 ## Hexblade's Curse
 ```
