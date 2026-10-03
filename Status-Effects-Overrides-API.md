@@ -1,8 +1,8 @@
 # Status Effects Overrides API
 
-Applies to version: `13.5250.6`
+Runtime API since `13.5250.6`; persistent overrides since `14.605.1`.
 
-This page documents the runtime API for overriding AC5e built-in status automation rules.
+This page documents the API for overriding AC5e built-in status automation rules.
 
 ## Overview
 
@@ -25,12 +25,14 @@ You can register from `Hooks.on("ac5e.statusEffectsReady", ...)` or at runtime (
 
 ```js
 const id = ac5e.statusEffectsOverrides.register({
-  id,        // optional string
+  id,         // optional string
+  persistent, // optional boolean, default false
   name,      // optional string
   priority,  // optional number, default 0
   status,    // optional string | string[], default "*"
   hook,      // optional string | string[], default "*"
-  type,      // optional string | string[], default "*"
+  type,       // optional string | string[], default "*"
+  condition,  // optional AC5E sandbox expression
   when,      // optional function | false
   apply,     // optional function
   result     // optional fallback result
@@ -58,6 +60,7 @@ Execution order for matching overrides.
 
 - Lower values run first.
 - Higher values run later.
+- Equal priorities run in registration order; refreshing persisted entries preserves their existing order relative to runtime entries.
 - If you want your override to win last, use a higher priority.
 
 ### `status` (optional, default `"*"`)
@@ -105,6 +108,28 @@ Function signature:
 ```js
 when({ status, hook, type, context, result }) => boolean
 ```
+
+### `persistent` and `condition` (optional)
+
+Set `persistent: true` to save a static override in the world settings so it survives reloads. Use a stable `id` to update or remove it later. A generated ID avoids collisions with existing overrides, but may differ between sessions. Use a serializable AC5E sandbox expression in `condition`, for example:
+
+```js
+ac5e.statusEffectsOverrides.register({
+  id: "ignore-prone-low-hp",
+  persistent: true,
+  status: "prone",
+  hook: "attack",
+  type: "opponent",
+  condition: "opponentActor.attributes.hp.value < 120",
+  result: ""
+});
+```
+
+`when: false` remains disabled after reload. Function-valued `when` and `apply` callbacks remain runtime-only and cause a requested persistent override to fall back to runtime registration. Registering a runtime override with the same `id` removes the saved version.
+
+Conditions use sandbox fields, such as `hasAttack` and `opponentActor`. Direct `game` and `canvas` identifiers are prohibited. Quoted names such as `item.name === "Endgame"` are allowed.
+
+If condition evaluation fails, including syntax or type errors, AC5E skips that override, preserves the result computed so far, and continues with other matching overrides. A console warning identifies the override ID, condition, status/hook/side, error, and correction options. A GM evaluating the condition also receives a notification warning. Register the corrected entry with the same ID and `persistent: true`, or remove it with `ac5e.statusEffectsOverrides.remove(id)`. Conditions that simply evaluate to false are skipped without a warning.
 
 ### `apply` (optional)
 
@@ -156,6 +181,8 @@ Example:
 ```txt
 Prone (Ignore Prone in Rage)
 ```
+
+When an override clears an active status rule, its label appears in the **Suppressed Statuses** tooltip bucket.
 
 ## Practical Examples
 
