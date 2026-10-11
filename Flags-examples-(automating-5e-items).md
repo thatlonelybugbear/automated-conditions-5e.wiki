@@ -167,7 +167,7 @@ This opt-in automates damage and slot consumption. `oncePerTurn` and `rollingAct
 // v14.605.2+
 key: flags.automated-conditions-5e.damage.bonus
 
-value: bonus=((opponentActor.creatureType.includes('fiend') || opponentActor.creatureType.includes('undead')) ? (2 + optinScale) : (1 + optinScale))d8[radiant]; usesCount=spell[slot,pact], { min: 1, max: 9, step: 1 }; name=Divine Smite; optinId=divine-smite; oncePerTurn; optin; mwak && (!combat.active || rollingActor.isTurn);
+value: bonus=((opponentActor.creatureType.includes('fiend') || opponentActor.creatureType.includes('undead')) ? (2 + optinScale) : (1 + optinScale))d8[radiant]; usesCount=spell[slot,pact], { min: 1, max: 9, step: 1 }; name=Divine Smite; optinId=divine-smite; oncePerTurn; optin; mwak && rollingActor.isTurn;
 ```
 
 ## Dwarven Resilience 2014
