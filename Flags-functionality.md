@@ -18,6 +18,10 @@ Short alias is also accepted: `flags.ac5e.ACTIONTYPE.MODE`.
 
 `d20` is a valid ACTIONTYPE for d20 roll families. It covers attack, check (+initiative), save (+concentration/death), but not damage rolls.
 
+Since v14.606.4.5, BM5E-generated Damage and Heal activities with `activity.flags.bm5e.disallowRecipientBonuses === true` skip outgoing AC5E damage/healing bonus and condition evaluation in the native DamageRoll pipeline, including dialog reevaluation. The exclusion requires the explicit boolean `true`; the presence of `flags.bm5e` alone does not enable it. Activity use, consumption, normal hook cancellation, target defenses, and healing-received adjustments retain their normal handling. Checks, saves, and attacks retain normal recipient modifiers.
+
+These excluded activities retain AC5E button coloring and dialog/chat tooltips, subject to your display settings. A generic `BM5e Overtime: Activity name` attribution, without an `Info:` prefix, identifies the activity without evaluating outgoing bonuses or conditions.
+
 ---
 
 ### `flags.automated-conditions-5e.aura.ACTIONTYPE.MODE`
@@ -586,9 +590,12 @@ ac5e.getItems(token.id, ['arts-dice', 'Superiority Die'], { getProperty: 'system
 ac5e.getItems(token.id, ['arts-dice', 'Superiority Die'], { getProperty: 'system.uses.value', match: 'name' }); // exact-name matching ignores 'arts-dice' and can return [3]
 ac5e.getItems(actor, null, { properties: 'mgc' }); // returns all items with the magical property on the actor
 ac5e.hasItem(token, 'shield', { type: 'spell' }); // returns true if the token.actor has the Shield spell
+ac5e.hasItem(rollingActor.uuid, null, { type: 'spell', concentrating: true, school: 'con' }); // currently concentrating on any Conjuration spell
 ```
 
 Useful options include `match: "name" | "identifier" | "id" | "uuid" | "any"`, `nameMode: "exact" | "partial"`, `type`, `properties`, `returnIds`, `returnUuids`, `returnIdentifiers`, and `getProperty`.
+
+Use `concentrating: true` or `false` to filter by active concentration, and `school` to filter by a spell school key (for example, `con` for Conjuration). Pass `null` as the item identifier to match any item satisfying the filters, including with `hasItem`.
 
 ---
 
