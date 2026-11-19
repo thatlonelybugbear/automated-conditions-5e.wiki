@@ -114,7 +114,7 @@ Replace `MODE` with one of the following:
   - When using `MODE = bonus`, include: `bonus=XXX;` where XXX is:
     - A fixed number (e.g., bonus=2;)
     - A formula, referencing actors via:
-      - `@` or `rollingActor` - e.g., `@abilities.cha.mod` or `rollingActor.cha.mod`
+      - `@` uses native D&D5e replacement data, e.g., `@abilities.cha.mod`. Use `rollingActor.cha.mod` for an explicit AC5e actor path.
       - `#` or `opponentActor` - e.g., `##attributes.spell.dc` or `opponentActor.concentration.effects.size`
       - `auraActor` - e.g., `auraActor.attributes.ac.value` for any aura related ones.
    - For damage rolls, `bonus=1d6[fire]` adds 1d6 fire damage, and `bonus=2[necrotic]` adds 2 flat necrotic damage, while `bonus=1d6` adds 1d6 damage of the same type as the relevant damage part, and `bonus=1d6[random]` adds 1d6 damage of a random type every time the roll is evaluated.
@@ -123,6 +123,8 @@ Replace `MODE` with one of the following:
 - `modifier`:
    - Adds `max` or `min` modfiers to **d20 rolls**: `modifier=(rollingActor.attributes.hp.pct > 50 ? min15 : max10)` which will roll `1d20min15` when the rolling actor's health is above 50% and `1d20max10` otherwise
    - Adds [Foundry roll modifiers](https://foundryvtt.com/article/dice-modifiers/) to **damage rolls**.
+   - D20 rolls (attacks, checks, saves, and initiative) also support reroll, explosion, keep/drop, and success/failure counting modifiers. `modifier=r9` rerolls an initial result of exactly 9 once; `modifier=r<=9` rerolls an initial result of 9 or lower once; `modifier=rr<=9` keeps rerolling matching results, subject to Foundry's recursion limit. These options are available as pills in the expanded modifier editor, including comparison variants with numeric placeholders.
+   - Modifiers affect the primary d20, preserving native advantage/disadvantage and Halfling Lucky. AC5e inserts them before native minimum/maximum limits so Reliable Talent also applies to rerolled results. Optional selections are respected without accumulating duplicate AC5e modifiers.
    - Also applies to **Hit Dice rolls** through `flags.automated-conditions-5e.hitDie.modifier`: `modifier=min3` sets each die's minimum result to 3, `modifier=maximize` maximizes the dice, and `modifier=minimize` minimizes them. These dice modifiers leave the Constitution modifier unchanged.
       - Use `modifier=adv` for damage _advantage_ and `modifier=dis` for _disadvantage_.
       - Since v14.606.4.6, exploding-die caps and triggers can use parenthesized numeric expressions or dotted sandbox references: `modifier=x1=(baseDamage.denomination); addTo=base; isSpell` adds at most one matching die per base dice term when a die rolls its maximum.
@@ -640,3 +642,11 @@ The dropdown offers only the selected actor's available slots within the configu
 `optinScale` and `bonusScale` use the chosen slot's level, while consumption is always **one slot** from its selected pool. For example, selecting a level-3 Pact slot adds 3d8 and consumes one Pact slot. Exhausted pools are omitted; with no eligible slots the opt-in is unavailable. Availability is checked during flag evaluation and again immediately before consuming the slot, including GM-routed consumption. The dropdown's `Use <name>?` option disables the opt-in and does not consume a slot; choosing a slot enables it.
 
 In the effect editor, choose `spell[slot,pact]`, `spell[slot]`, or `spell[pact]` from the consumption quick targets. Enable Scaling to configure level bounds. Existing fixed `spell1` through `spell9` and `pact` consumption retain their behavior. Slot selection requires `optin`; recovery, absolute setting, and consumption amounts other than one are unsupported for this syntax.
+
+### Native formula references
+
+Native `@path` references follow D&D5e system context. AC5e retains supplied roll data, falling back to activity, item, or actor `getRollData()`. For effects, `effect.getReplacementData(baseData)` supplies native overrides: actor fields come from base data, while item-linked effects can replace `item` and `scaling`. Recursive references (including `@scale` formulas) and missing references use the system resolver; missing values become `0`, and legitimate zeros follow normal formula simplification.
+
+For effects applied to another actor, choose **Origin** in the change's **Replacement** dropdown when native `@` references must use the source's data at application time. For example, `bonus=@abilities.cha.mod` captures the source's Charisma modifier when the effect is applied. The system stores the substituted value; it does not keep reading the source on later rolls. **No Change** leaves references untouched at application time, so AC5e resolves them using the later roll's replacement context. Choose **Target** if application-time substitution should use the recipient's data. Use explicit `effectOriginActor` or `auraActor` paths to read those actors' current values during evaluation instead.
+
+To migrate legacy formulas that assumed `@` meant the origin or aura actor, use explicit `effectOriginActor`, `auraActor`, `originItem`, or `originActivity` paths. `rollingActor` and `opponentActor` remain explicit actor choices. `##path` maps to `opponentActor.path` normally and `rollingActor.path` for auras, outside quoted strings. Saved effects are not automatically migrated. Bare AC5e spell-level and scaling keywords retain their existing meanings; native `@spellLevel`, `@castingLevel`, and `@scaling` use system data instead. Formula substitution is separate from JavaScript condition evaluation; use explicit paths in conditions.
